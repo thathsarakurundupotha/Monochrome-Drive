@@ -2,6 +2,10 @@
 
 > **One philosophy. Every interface. No exceptions.**
 
+<p align="center">
+  <img src="screenshots/preview.png" width="850">
+</p>
+
 Monochrome isn't just a colour scheme. It's a philosophy.
 
 Monochrome Drive is a personal collection of configurations, themes, customisations, and tools built around one simple idea: **monochrome in anything.**
