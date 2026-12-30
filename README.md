@@ -1,2 +1,186 @@
-# Monochrome-Drive
-Monochrome for almost everything! 
+# Monochrome Drive
+
+> **One philosophy. Every interface. No exceptions.**
+
+Monochrome isn't just a colour scheme. It's a philosophy.
+
+Monochrome Drive is a personal collection of configurations, themes, customisations, and tools built around one simple idea: **monochrome in anything.**
+
+From desktop environments and terminal emulators to file managers and everything in between, this project aims to create a consistent, minimal, and distraction-free digital experience.
+
+---
+
+## Quick Start / Demo
+
+Monochrome Drive currently includes configurations for:
+
+| Application | Description |
+|---|---|
+| **Quickshell** | A minimal desktop shell with custom components and system controls. |
+| **Kitty** | A clean, monochrome terminal experience. |
+| **Yazi** | A minimal file manager theme with consistent colours and styling. |
+
+The project is continuously evolving, with more applications and configurations planned.
+
+## Table of Contents
+
+- [Installation](#installation)
+- [Usage](#usage)
+- [Development](#development)
+- [Contribute](#contribute)
+- [License](#license)
+
+## Installation
+
+### Prerequisites
+
+The current configurations are primarily intended for Linux environments.
+
+Depending on which configuration you want to use, you may need:
+
+- [Quickshell](https://quickshell.org/)
+- [Kitty](https://sw.kovidgoyal.net/kitty/)
+- [Yazi](https://yazi-rs.github.io/)
+
+Make sure the relevant application is installed before applying its configuration.
+
+### Getting the repository
+
+Clone the repository:
+
+```bash
+git clone <repository-url>
+cd Monochrome-Drive
+```
+
+### Applying configurations
+
+Configuration files should be placed in their respective application directories.
+
+| Application | Configuration directory |
+|---|---|
+| Quickshell | `~/.config/quickshell/` |
+| Kitty | `~/.config/kitty/` |
+| Yazi | `~/.config/yazi/` |
+
+Back up your existing configurations before replacing or merging files.
+
+Refer to each application's documentation for additional dependencies and configuration requirements.
+
+## Usage
+
+Monochrome Drive is designed to be modular. You don't need to use every configuration to enjoy the aesthetic.
+
+Choose the components you want and apply them independently.
+
+### Quickshell
+
+A custom desktop shell focused on minimalism, functionality, and consistency.
+
+Current features include:
+
+- Minimal monochrome bar.
+- Application launcher.
+- Audio manager.
+- Bluetooth manager.
+- Network manager.
+- Notification server and manager.
+- Custom system interactions through IPC.
+
+### Kitty
+
+A monochrome terminal configuration designed to provide a clean and consistent command-line experience.
+
+The emphasis is on:
+
+- Minimal visual clutter.
+- Consistent typography.
+- Subtle contrast.
+- A cohesive terminal appearance.
+
+### Yazi
+
+A monochrome file manager configuration that extends the same visual identity into file navigation.
+
+The theme focuses on:
+
+- Consistent foreground and background colours.
+- Minimal interface styling.
+- Unified icon and text presentation.
+- Clear visual hierarchy.
+
+## Development
+
+Monochrome Drive is an ongoing personal project.
+
+Configurations are developed, tested, and refined individually before being incorporated into the wider collection.
+
+### Design principles
+
+Every addition should follow a few core principles:
+
+1. **Monochromatic consistency** — Maintain a unified visual language.
+2. **Minimal interfaces** — Avoid unnecessary decorations and visual noise.
+3. **Practical functionality** — Aesthetic improvements should never compromise usability.
+4. **Modularity** — Keep configurations organised and reusable.
+5. **Continuous refinement** — Improve existing components as the project evolves.
+
+### Project structure
+
+The repository is organised by application so that each configuration can be maintained independently.
+
+```text
+Monochrome-Drive/
+│
+├── quickshell/
+│   └── ...
+│
+├── kitty/
+│   └── ...
+│
+├── yazi/
+│   └── ...
+│
+├── README.md
+└── LICENSE
+```
+
+Additional applications and components may be introduced as the project grows.
+
+## Contribute
+
+Monochrome Drive is primarily a personal project, but ideas, improvements, and contributions are welcome.
+
+If you have an idea that fits the monochrome philosophy, feel free to contribute.
+
+Some ways to contribute:
+
+- Suggest configurations for additional applications.
+- Improve existing themes and configurations.
+- Report bugs or compatibility issues.
+- Suggest usability improvements.
+- Share ideas for maintaining a consistent monochrome aesthetic.
+
+When contributing, try to preserve the project's central principles: simplicity, consistency, functionality, and minimalism.
+
+## License
+
+Monochrome Drive is licensed under the GNU General Public License v3.0 (GPL-3.0).
+
+You are free to use, study, modify, and redistribute the contents of this repository under the terms of the license.
+
+Any distributed modified versions or derivative works must comply with the conditions of the GNU GPL v3.
+
+See the LICENSE file for the complete license text.
+
+For more information, visit the GNU GPL v3 official page.
+
+---
+
+<p align="center">
+
+**MONOCHROME DRIVE**
+
+*If it can be customised, it can be monochromed.*
+
+</p>
