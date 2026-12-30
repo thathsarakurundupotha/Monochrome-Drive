@@ -102,6 +102,10 @@ Current features include:
 
 A monochrome terminal configuration designed to provide a clean and consistent command-line experience.
 
+<p align="center">
+  <video src="clips/kitty.mp4"></video>
+</p>
+
 The emphasis is on:
 
 - Minimal visual clutter.
