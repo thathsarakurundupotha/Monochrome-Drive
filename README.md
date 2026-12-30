@@ -3,7 +3,7 @@
 > **One philosophy. Every interface. No exceptions.**
 
 <p align="center">
-  <img src="screenshots/preview.png" width="850">
+  <img src="Screenshots/preview.png" width="850">
 </p>
 
 Monochrome isn't just a colour scheme. It's a philosophy.
