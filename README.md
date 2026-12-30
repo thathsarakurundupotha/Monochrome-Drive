@@ -3,7 +3,7 @@
 > **One philosophy. Every interface. No exceptions.**
 
 <p align="center">
-  <img src="Screenshots/preview.png">
+  <img src="screenshots/desktop.png">
 </p>
 
 Monochrome isn't just a colour scheme. It's a philosophy.
@@ -83,6 +83,10 @@ Choose the components you want and apply them independently.
 ### Quickshell
 
 A custom desktop shell focused on minimalism, functionality, and consistency.
+
+<p align="center">
+  <img src="screenshots/quickshell.png">
+</p>
 
 Current features include:
 
