@@ -2,9 +2,7 @@
 
 > **One philosophy. Every interface. No exceptions.**
 
-<p align="center">
-  <img src="screenshots/desktop.png">
-</p>
+https://github.com/user-attachments/assets/cc4c9878-7a14-42cd-832a-b0926ba0d6d6
 
 Monochrome isn't just a colour scheme. It's a philosophy.
 
@@ -102,9 +100,7 @@ Current features include:
 
 A monochrome terminal configuration designed to provide a clean and consistent command-line experience.
 
-<p align="center">
-  <video src="https://github.com/thathsarakurundupotha/Monochrome-Drive/blob/main/clips/kitty.mp4"></video>
-</p>
+https://github.com/user-attachments/assets/ab415bae-7fd8-4123-bb3a-e8401c9688d6
 
 The emphasis is on:
 
