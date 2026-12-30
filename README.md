@@ -2,7 +2,7 @@
 
 > **One philosophy. Every interface. No exceptions.**
 
-https://github.com/user-attachments/assets/cc4c9878-7a14-42cd-832a-b0926ba0d6d6
+https://github.com/user-attachments/assets/ea636198-2afc-4a6b-a11b-a499130f5b8f
 
 Monochrome isn't just a colour scheme. It's a philosophy.
 
@@ -100,7 +100,7 @@ Current features include:
 
 A monochrome terminal configuration designed to provide a clean and consistent command-line experience.
 
-https://github.com/user-attachments/assets/ab415bae-7fd8-4123-bb3a-e8401c9688d6
+https://github.com/user-attachments/assets/544c031d-0b39-4424-acf4-c6cf4f1eb755
 
 The emphasis is on:
 
