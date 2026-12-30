@@ -19,6 +19,7 @@ Monochrome Drive currently includes configurations for:
 | **Quickshell** | A minimal desktop shell with custom components and system controls. |
 | **Kitty** | A clean, monochrome terminal experience. |
 | **Yazi** | A minimal file manager theme with consistent colours and styling. |
+| **Hyprland** | A tiling window manager with the Monochrome Drive aesthetic + Quickshell integration. |
 
 The project is continuously evolving, with more applications and configurations planned.
 
@@ -41,6 +42,7 @@ Depending on which configuration you want to use, you may need:
 - [Quickshell](https://quickshell.org/)
 - [Kitty](https://sw.kovidgoyal.net/kitty/)
 - [Yazi](https://yazi-rs.github.io/)
+- [Hyprland](https://hypr.land/)
 
 Make sure the relevant application is installed before applying its configuration.
 
@@ -62,6 +64,7 @@ Configuration files should be placed in their respective application directories
 | Quickshell | `~/.config/quickshell/` |
 | Kitty | `~/.config/kitty/` |
 | Yazi | `~/.config/yazi/` |
+| Hyprland | `~/.config/hypr/` |
 
 Back up your existing configurations before replacing or merging files.
 
@@ -109,6 +112,23 @@ The theme focuses on:
 - Unified icon and text presentation.
 - Clear visual hierarchy.
 
+### Hyprland
+
+A customised Hyprland configuration designed to complement the Monochrome Drive aesthetic.
+
+The configuration focuses on a minimal window-management experience, subtle visual effects, and seamless integration with the rest of the desktop environment.
+
+**Features:**
+- Minimal window decorations and consistent border styling.
+- Custom gaps and window layouts.
+- Carefully configured animations and transitions.
+- Application-specific window rules.
+- Custom keybindings and workspace management.
+- Integration with Quickshell and other desktop utilities.
+- Automated startup of essential applications and services.
+
+The goal is to maintain a clean and cohesive desktop experience while keeping window management practical and efficient.
+
 ## Development
 
 Monochrome Drive is an ongoing personal project.
@@ -139,6 +159,9 @@ Monochrome-Drive/
 │   └── ...
 │
 ├── yazi/
+│   └── ...
+│
+├── hypr/
 │   └── ...
 │
 ├── README.md
