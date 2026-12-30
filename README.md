@@ -2,9 +2,7 @@
 
 > **One philosophy. Every interface. No exceptions.**
 
-<p align="center">
-  <img src="screenshots/desktop.png">
-</p>
+https://github.com/user-attachments/assets/ea636198-2afc-4a6b-a11b-a499130f5b8f
 
 Monochrome isn't just a colour scheme. It's a philosophy.
 
@@ -101,6 +99,8 @@ Current features include:
 ### Kitty
 
 A monochrome terminal configuration designed to provide a clean and consistent command-line experience.
+
+https://github.com/user-attachments/assets/544c031d-0b39-4424-acf4-c6cf4f1eb755
 
 The emphasis is on:
 
