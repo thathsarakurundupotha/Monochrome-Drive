@@ -353,13 +353,13 @@ PanelWindow {
             MouseArea {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
-        onClicked: {
+                onClicked: {
                     bar.kotofetchOutput = ""
                     kotofetchText.opacity = 0.0
                     kotofetchPopup.visible = true
                     kotofetchFadeIn.start()
                     kotofetchProc.running = true
-                }
+                  }
             }
         }
 
