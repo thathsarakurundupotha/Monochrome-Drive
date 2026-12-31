@@ -381,8 +381,8 @@ hl.bind(
 	)
 )
 
--- Optional: notify when locking
-hl.bind(mainMod .. " + SHIFT + ALT + L", hl.dsp.exec_cmd("loginctl lock-session")) --------------------------------
+-- Hyprlock lock screen
+hl.bind(mainMod .. " + SHIFT + ALT + L", hl.dsp.exec_cmd("hyprlock"))
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 

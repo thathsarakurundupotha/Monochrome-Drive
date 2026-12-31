@@ -9,4 +9,5 @@ QtObject {
     readonly property color text: "#e5e7eb"
     readonly property color muted: "#7a7c7d"
     readonly property color white: "#ffffff"
+    readonly property color error: "#ef4444"
 }

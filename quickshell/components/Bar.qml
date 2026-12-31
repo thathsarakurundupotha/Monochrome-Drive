@@ -65,6 +65,13 @@ property var visBars: []
     property string _mediaPlayersHash: ""
     property var _pendingPlayers: []
 
+    readonly property bool mediaPlaying: mediaPlayers.some(p => (p.status || "").toLowerCase() === "playing")
+
+    onMediaPlayersChanged: {
+        if (!mediaPlayers.some(p => (p.status || "").toLowerCase() === "playing") && mediaPopup.visible)
+            mediaPopup.visible = false
+    }
+
     Process {
         id: mediaTitleProc
         command: ["sh", "-c", "for p in $(playerctl -l 2>/dev/null); do echo \"===PLAYER:$p===\"; playerctl -p \"$p\" metadata --format \"{{title}}|{{artist}}|{{status}}|{{mpris:artUrl}}|{{position}}|{{mpris:length}}\" 2>/dev/null; done"]
@@ -92,29 +99,29 @@ property var visBars: []
         }
         onExited: (code, status) => {
             const hash = JSON.stringify(bar._pendingPlayers)
-            if (hash === bar._mediaPlayersHash) {
-                bar._pendingPlayers = []
-                bar._currentPlayer = ""
-                return
+            if (hash !== bar._mediaPlayersHash) {
+                bar._mediaPlayersHash = hash
+                bar.mediaPlayers = bar._pendingPlayers.slice()
+                if (bar.mediaPlayers.length > 0) {
+                    bar.mediaTitleText = bar.mediaPlayers[0].title
+                    bar.mediaArtistText = bar.mediaPlayers[0].artist
+                    bar.mediaStatusText = bar.mediaPlayers[0].status
+                    bar.mediaArtUrl = bar.mediaPlayers[0].artUrl
+                    bar.mediaTitle = bar.mediaTitleText
+                } else {
+                    bar.mediaTitleText = "No media playing"
+                    bar.mediaArtistText = ""
+                    bar.mediaStatusText = ""
+                    bar.mediaArtUrl = ""
+                    bar.mediaTitle = "No media"
+                    bar.mediaPlayers = []
+                }
             }
-            bar._mediaPlayersHash = hash
-            bar.mediaPlayers = bar._pendingPlayers.slice()
             bar._pendingPlayers = []
-            if (bar.mediaPlayers.length > 0) {
-                bar.mediaTitleText = bar.mediaPlayers[0].title
-                bar.mediaArtistText = bar.mediaPlayers[0].artist
-                bar.mediaStatusText = bar.mediaPlayers[0].status
-                bar.mediaArtUrl = bar.mediaPlayers[0].artUrl
-                bar.mediaTitle = bar.mediaTitleText
-            } else {
-                bar.mediaTitleText = "No media playing"
-                bar.mediaArtistText = ""
-                bar.mediaStatusText = ""
-                bar.mediaArtUrl = ""
-                bar.mediaTitle = "No media"
-                bar.mediaPlayers = []
-            }
             bar._currentPlayer = ""
+            // Dismiss the popup whenever nothing is playing.
+            if (!bar.mediaPlayers.some(p => (p.status || "").toLowerCase() === "playing") && mediaPopup.visible)
+                mediaPopup.visible = false
         }
     }
 
@@ -462,7 +469,7 @@ property var visBars: []
             verticalAlignment: Text.AlignVCenter
             opacity: bar.mediaPlayers.some(p => (p.status || "").toLowerCase() === "playing") ? 1.0 : 0.0
             Behavior on opacity { NumberAnimation { duration: 800; easing.type: Easing.InOutQuad } }
-            TapHandler { onTapped: mediaPopup.visible = !mediaPopup.visible }
+            TapHandler { enabled: bar.mediaPlaying; onTapped: mediaPopup.visible = !mediaPopup.visible }
         }
 
         Text {
@@ -477,7 +484,7 @@ property var visBars: []
             elide: Text.ElideRight
             opacity: bar.mediaPlayers.some(p => (p.status || "").toLowerCase() === "playing") ? 1.0 : 0.0
             Behavior on opacity { NumberAnimation { duration: 800; easing.type: Easing.InOutQuad } }
-            TapHandler { onTapped: mediaPopup.visible = !mediaPopup.visible }
+            TapHandler { enabled: bar.mediaPlaying; onTapped: mediaPopup.visible = !mediaPopup.visible }
         }
 
         Rectangle { width: 1; height: 17; color: bar.muted; opacity: 0.7 }

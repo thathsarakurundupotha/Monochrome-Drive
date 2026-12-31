@@ -1,11 +1,14 @@
 import QtQuick
 import Quickshell
+import Quickshell.Wayland
 import Quickshell.Io
 import "components"
 import "services"
+import qs.Colors 1.0
 
 ShellRoot {
     id: root
+
 
     NotificationService {
         id: notifications
@@ -68,8 +71,8 @@ ShellRoot {
           bar.toggleManager(networkManager)
       }
 
-      function toggleNotifications(): void {
-          bar.toggleManager(notificationManager)
-      }    
+function toggleNotifications(): void {
+            bar.toggleManager(notificationManager)
+        }
     }
 }
