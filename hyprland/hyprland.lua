@@ -539,9 +539,7 @@ hl.window_rule({
 		title = "Media viewer",
 	},
 	float = true,
-	--center = true,
+	center = true,
 	border_size = 0,
-	no_shadow = true,
-	no_blur = true,
-	no_anim = true,
+	no_anim = false,
 })
