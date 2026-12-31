@@ -65,14 +65,14 @@ PanelWindow {
                             text: modelData.appName || "Notification"
                             color: Colors.muted
                             font.family: "Iosevka NFP"
-                            font.pixelSize: 10
+                             font.pixelSize: 12
                             elide: Text.ElideRight
                         }
                         Text {
                             text: "DISMISS"
                             color: Colors.accent
                             font.family: "Iosevka NFP"
-                            font.pixelSize: 9
+                             font.pixelSize: 13
                             TapHandler { onTapped: { card.x = card.width + 18; dismissDelay.start() } }
                         }
                     }
@@ -82,7 +82,7 @@ PanelWindow {
                         text: modelData.summary
                         color: Colors.text
                         font.family: "Iosevka NFP"
-                        font.pixelSize: 13
+                         font.pixelSize: 15
                         font.weight: Font.DemiBold
                         wrapMode: Text.Wrap
                     }

@@ -31,6 +31,8 @@ ShellRoot {
     // Keep your existing components/Launcher.qml in this directory.
     Launcher { id: appLauncher }
 
+    VolumeOSD { id: volumeOsd }
+
     Bar {
         id: bar
         audioManagerWindow: audioManager

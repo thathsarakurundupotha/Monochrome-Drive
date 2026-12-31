@@ -1,0 +1,225 @@
+/*
+Monochrome — Obsidian
+Palette: #18181b #3f3f42 #7a7c7d #b2b2b2 #e5e7eb
+*/
+
+.theme-dark {
+  --background-primary: #18181b;
+  --background-primary-alt: #18181b;
+  --background-secondary: #18181b;
+  --background-secondary-alt: #3f3f42;
+  --background-modifier-hover: rgba(178,178,178,.08);
+  --background-modifier-active-hover: rgba(178,178,178,.12);
+  --background-modifier-border: rgba(178,178,178,.18);
+  --background-modifier-border-hover: rgba(178,178,178,.32);
+  --background-modifier-form-field: #3f3f42;
+  --background-modifier-form-field-highlighted: #3f3f42;
+  --background-modifier-box-shadow: rgba(0,0,0,.35);
+  --background-modifier-cover: rgba(24,24,27,.85);
+
+  --text-normal: #e5e7eb;
+  --text-muted: #b2b2b2;
+  --text-faint: #7a7c7d;
+  --text-on-accent: #18181b;
+  --text-accent: #e5e7eb;
+  --text-accent-hover: #ffffff;
+  --text-selection: rgba(178,178,178,.20);
+  --text-highlight-bg: rgba(178,178,178,.18);
+
+  --interactive-normal: #3f3f42;
+  --interactive-hover: #555559;
+  --interactive-accent: #b2b2b2;
+  --interactive-accent-hover: #e5e7eb;
+  --interactive-success: #b2b2b2;
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(178,178,178,.20);
+  --scrollbar-active-thumb-bg: rgba(178,178,178,.38);
+  --divider-color: rgba(178,178,178,.18);
+
+  --h1-color: #e5e7eb;
+  --h2-color: #e5e7eb;
+  --h3-color: #b2b2b2;
+  --h4-color: #b2b2b2;
+  --h5-color: #7a7c7d;
+  --h6-color: #7a7c7d;
+
+  --link-color: #b2b2b2;
+  --link-color-hover: #e5e7eb;
+  --link-external-color: #b2b2b2;
+  --link-external-color-hover: #e5e7eb;
+  --link-unresolved-color: #7a7c7d;
+  --link-unresolved-opacity: .85;
+
+  --code-background: #111114;
+  --code-normal: #e5e7eb;
+  --code-comment: #7a7c7d;
+  --code-function: #e5e7eb;
+  --code-important: #b2b2b2;
+  --code-keyword: #b2b2b2;
+  --code-operator: #7a7c7d;
+  --code-property: #e5e7eb;
+  --code-punctuation: #7a7c7d;
+  --code-string: #b2b2b2;
+  --code-tag: #e5e7eb;
+  --code-value: #b2b2b2;
+
+  --table-header-background: #3f3f42;
+  --table-header-background-hover: #555559;
+  --table-row-even-background: rgba(63,63,66,.22);
+  --table-row-odd-background: transparent;
+
+  --radius-s: 4px;
+  --radius-m: 7px;
+  --radius-l: 10px;
+  --input-radius: 6px;
+  --button-radius: 6px;
+  --tab-radius-active: 6px;
+  --font-monospace: "Iosevka NFP", "Iosevka", monospace;
+}
+
+/* Workspace chrome */
+.theme-dark .workspace-tab-header.is-active {
+  color: var(--text-normal);
+  background: var(--background-secondary-alt);
+}
+.theme-dark .workspace-tab-header:not(.is-active) {
+  color: var(--text-faint);
+}
+.theme-dark .status-bar {
+  background: var(--background-primary);
+  border-color: var(--background-modifier-border);
+  color: var(--text-faint);
+}
+.theme-dark .nav-file-title,
+.theme-dark .nav-folder-title {
+  color: var(--text-muted);
+  border-radius: var(--radius-s);
+}
+.theme-dark .nav-file-title.is-active,
+.theme-dark .nav-folder-title.is-active {
+  color: var(--text-normal);
+  background: rgba(178,178,178,.10);
+}
+.theme-dark .nav-file-title:hover,
+.theme-dark .nav-folder-title:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* Editor */
+.theme-dark .cm-gutters {
+  background: var(--background-primary);
+  border-right: 1px solid var(--background-modifier-border);
+  color: var(--text-faint);
+}
+.theme-dark .cm-activeLine,
+.theme-dark .cm-activeLineGutter {
+  background: rgba(178,178,178,.045);
+}
+.theme-dark .cm-selectionBackground,
+.theme-dark .markdown-reading-view ::selection {
+  background: rgba(178,178,178,.20) !important;
+}
+.theme-dark .markdown-rendered blockquote {
+  border-left: 2px solid var(--text-faint);
+  color: var(--text-muted);
+}
+.theme-dark .markdown-rendered hr,
+.theme-dark .markdown-rendered td,
+.theme-dark .markdown-rendered th {
+  border-color: var(--background-modifier-border);
+}
+.theme-dark .markdown-rendered th {
+  background: var(--background-secondary-alt);
+  color: var(--text-normal);
+}
+
+/* Controls */
+.theme-dark button:not(.mod-cta) {
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary-alt);
+  color: var(--text-normal);
+}
+.theme-dark button:hover {
+  background: #555559;
+}
+.theme-dark input,
+.theme-dark textarea,
+.theme-dark select,
+.theme-dark .dropdown {
+  background: var(--background-modifier-form-field);
+  border-color: var(--background-modifier-border);
+  color: var(--text-normal);
+}
+.theme-dark input:focus,
+.theme-dark textarea:focus,
+.theme-dark select:focus {
+  border-color: var(--text-muted);
+  box-shadow: 0 0 0 2px rgba(178,178,178,.10);
+}
+
+/* Tags and search */
+.theme-dark .tag {
+  color: var(--text-muted);
+  background: rgba(178,178,178,.10);
+  border: 1px solid rgba(178,178,178,.16);
+}
+.theme-dark .suggestion-item.is-selected {
+  color: var(--text-normal);
+  background: rgba(178,178,178,.10);
+}
+
+/* Graph */
+.theme-dark .graph-view.color-fill { color: #b2b2b2; }
+.theme-dark .graph-view.color-line { color: #7a7c7d; }
+.theme-dark .graph-view.color-text { color: #e5e7eb; }
+.theme-dark .graph-view.color-fill-highlight { color: #e5e7eb; }
+
+/* ─────────────────────────────────────────
+   Monochrome — Tab Header
+   ───────────────────────────────────────── */
+
+.theme-dark .workspace-tab-header-container {
+    background: #18181b !important;
+}
+
+.theme-dark .workspace-tab-header {
+    background: #18181b !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Active tab */
+.theme-dark .workspace-tab-header.is-active {
+    background: #18181b !important;
+}
+
+.theme-dark .workspace-tab-header.is-active
+.workspace-tab-header-inner-title {
+    color: #e5e7eb !important;
+    font-weight: 700 !important;
+}
+
+/* Inactive tabs */
+.theme-dark .workspace-tab-header:not(.is-active)
+.workspace-tab-header-inner-title {
+    color: #7a7c7d !important;
+    font-weight: 400 !important;
+}
+
+/* Remove decorative tab curves */
+.theme-dark .workspace-tab-header.is-active::before,
+.theme-dark .workspace-tab-header.is-active::after {
+    display: none !important;
+}
+
+/* Close button */
+.theme-dark .workspace-tab-header-inner-close-button {
+    color: #7a7c7d;
+}
+
+.theme-dark .workspace-tab-header-inner-close-button:hover {
+    color: #e5e7eb;
+    background: #3f3f42;
+}
