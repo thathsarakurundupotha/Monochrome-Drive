@@ -111,6 +111,10 @@ The emphasis is on:
 
 ### Yazi
 
+<p align="center">
+  <img src="screenshots/yazi.png">
+</p>
+
 A monochrome file manager configuration that extends the same visual identity into file navigation.
 
 The theme focuses on:
