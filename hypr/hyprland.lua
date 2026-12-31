@@ -67,7 +67,8 @@ end)
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 
-hl.env("XCURSOR_SIZE", "24")
+hl.env("XCURSOR_SIZE", "22")
+hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("HYPRCURSOR_SIZE", "24")
 
 -----------------------
@@ -380,8 +381,8 @@ hl.bind(
 	)
 )
 
--- Optional: notify when locking
-hl.bind(mainMod .. " + SHIFT + ALT + L", hl.dsp.exec_cmd("loginctl lock-session")) --------------------------------
+-- Hyprlock lock screen
+hl.bind(mainMod .. " + SHIFT + ALT + L", hl.dsp.exec_cmd("hyprlock"))
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
@@ -530,4 +531,15 @@ hl.window_rule({
 	no_shadow = true,
 	no_blur = true,
 	no_anim = true,
+})
+
+hl.window_rule({
+	match = {
+		class = "org.telegram.desktop",
+		title = "Media viewer",
+	},
+	float = true,
+	center = true,
+	border_size = 0,
+	no_anim = false,
 })
