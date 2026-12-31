@@ -42,6 +42,9 @@ The current configurations are primarily intended for Linux environments.
 Depending on which configuration you want to use, you may need:
 
 - [Quickshell](https://quickshell.org/)
+    - [Calcure](https://github.com/anufrievroman/calcure) — calendar and task views
+    - [Cava](https://github.com/karlstav/cava) — audio visualizer
+    - [Kotofetch](https://github.com/hxpe-dev/kotofetch) - Japanese quotes
 - [Kitty](https://sw.kovidgoyal.net/kitty/)
 - [Yazi](https://yazi-rs.github.io/)
 - [Hyprland](https://hypr.land/)
@@ -81,6 +84,8 @@ Choose the components you want and apply them independently.
 ### Quickshell
 
 A custom desktop shell focused on minimalism, functionality, and consistency.
+
+(Inspiration from [Akira_YASB by MrDLingters](https://github.com/MrDLingters/Akira_YASB))
 
 <p align="center">
   <img src="screenshots/quickshell.png">
