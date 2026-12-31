@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
 import Quickshell.Services.Pipewire
+import Quickshell.Hyprland
 import Quickshell.Bluetooth
 import Quickshell.Networking
 
@@ -49,8 +50,9 @@ PanelWindow {
         }
         onExited: (code, status) => { kotofetchHold.start() }
     }
-    property string kotofetchOutput: ""
-    property var visBars: []
+property string kotofetchOutput: ""
+property string workspaceNumber: "1"
+property var visBars: []
     property string mediaTitle: ""
     property string mediaTitleText: "No media playing"
     property string mediaArtistText: ""
@@ -167,6 +169,26 @@ PanelWindow {
         onTriggered: cavaProc.running = true
     }
 
+    Connections {
+        target: Hyprland
+        function onRawEvent(event) {
+            if (event.name === "workspace" || event.name === "workspacev2")
+                workspaceRefresh.restart()
+        }
+    }
+    Timer {
+        id: workspaceRefresh
+        interval: 80
+        onTriggered: {
+            const ws = Hyprland.focusedWorkspace
+            if (ws) bar.workspaceNumber = ws.name
+        }
+    }
+    Component.onCompleted: {
+        const ws = Hyprland.focusedWorkspace
+        if (ws) bar.workspaceNumber = ws.name
+    }
+
     property string clockText: Qt.formatDateTime(new Date(), "ddd, dd MMM HH:mm")
 
     Timer {
@@ -224,10 +246,10 @@ PanelWindow {
         for (let i = 0; i < bar.mediaPlayers.length; ++i) {
             const p = bar.mediaPlayers[i]
             if (p.status === "Playing")
-                return capLabel(p.title || "MEDIA")
+                return capLabel(p.title || "MEDIA") + " - " + (p.artist || "")
         }
         if (bar.mediaPlayers.length > 0)
-            return capLabel(bar.mediaPlayers[0].title || "MEDIA")
+            return capLabel(bar.mediaPlayers[0].title || "MEDIA") + " - " + (bar.mediaPlayers[0].artist || "")
         return capLabel("MEDIA")
     }
 
@@ -365,11 +387,22 @@ PanelWindow {
 
         Rectangle { width: 1; height: 17; color: bar.accent; opacity: 0.75 }
 
+        Text {
+            text: "WS " + bar.workspaceNumber
+            color: bar.textColor
+            font.family: bar.globalFont
+            font.weight: 700
+            font.pixelSize: bar.globalSize
+            verticalAlignment: Text.AlignVCenter
+        }
+
+        Rectangle { width: 1; height: 17; color: bar.accent; opacity: 0.75 }
+
     }
     // Audio visualizer (cava)
     Item {
         anchors.left: parent.left
-        anchors.leftMargin: 105
+        anchors.leftMargin: 150
         anchors.top: parent.top
         anchors.topMargin: 12
         width: 12 * 3 + 11 * 2
