@@ -22,6 +22,7 @@ Monochrome Drive currently includes configurations for:
 | **Kitty** | A clean, monochrome terminal experience. |
 | **Yazi** | A minimal file manager theme with consistent colours and styling. |
 | **Hyprland** | A tiling window manager with the Monochrome Drive aesthetic + Quickshell integration. |
+| **Neovim/LazyVim** | A customised LazyVim-based editing environment featuring a custom monochrome colorscheme and consistent plugin styling. |
 
 The project is continuously evolving, with more applications and configurations planned.
 
@@ -48,6 +49,7 @@ Depending on which configuration you want to use, you may need:
 - [Kitty](https://sw.kovidgoyal.net/kitty/)
 - [Yazi](https://yazi-rs.github.io/)
 - [Hyprland](https://hypr.land/)
+- [Neovim/LazyVim](https://www.lazyvim.org/)
 
 Make sure the relevant application is installed before applying its configuration.
 
@@ -70,6 +72,7 @@ Configuration files should be placed in their respective application directories
 | Kitty | `~/.config/kitty/` |
 | Yazi | `~/.config/yazi/` |
 | Hyprland | `~/.config/hypr/` |
+| Neovim/LazyVim | [monochrome.nvim](https://github.com/thathsarakurundupotha/monochrome.nvim) |
 
 Back up your existing configurations before replacing or merging files.
 
@@ -145,6 +148,26 @@ The configuration focuses on a minimal window-management experience, subtle visu
 - Automated startup of essential applications and services.
 
 The goal is to maintain a clean and cohesive desktop experience while keeping window management practical and efficient.
+
+### Neovim
+
+<p align="center">
+  <img src="screenshots/monochrome.png">
+</p>
+
+A minimalist, monochromatic Neovim configuration built around consistency, simplicity, and functionality.
+
+Featuring a custom **Monochrome.nvim** colorscheme, the configuration extends the monochromatic aesthetic throughout the editing environment, including syntax highlighting, LSP, completion, and plugin interfaces.
+
+Built on LazyVim, with a modular setup designed to keep the editor clean, practical, and distraction-free.
+
+**Highlights:**
+- Custom Monochrome.nvim colorscheme.
+- Blink.cmp completion.
+- Treesitter syntax highlighting.
+- LSP integration.
+- Modular plugin configuration.
+- Consistent monochromatic UI across supported plugins.
 
 ## Development
 
