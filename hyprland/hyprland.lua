@@ -543,4 +543,5 @@ hl.window_rule({
 	border_size = 0,
 	no_shadow = true,
 	no_blur = true,
+	no_anim = true,
 })
