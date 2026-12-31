@@ -144,8 +144,9 @@ PanelWindow {
 
     Process {
         id: cavaProc
-        command: ["cava", "-p", "/tmp/kilo/cava/config"]
+        command: ["cava", "-p", "/home/thathsara/.config/quickshell/monochrome/cava/config"]
         running: true
+        Component.onCompleted: running = true
         stdout: SplitParser {
             onRead: (line) => {
                 const parts = line.trim().split(";")
@@ -158,6 +159,14 @@ PanelWindow {
             }
         }
     }
+    Timer {
+        id: cavaStartTimer
+        interval: 500
+        running: true
+        repeat: false
+        onTriggered: cavaProc.running = true
+    }
+
     property string clockText: Qt.formatDateTime(new Date(), "ddd, dd MMM HH:mm")
 
     Timer {
@@ -364,7 +373,7 @@ PanelWindow {
         anchors.top: parent.top
         anchors.topMargin: 12
         width: 12 * 3 + 11 * 2
-        height: 5
+        height: 10
         opacity: bar.mediaPlayers.some(p => (p.status || "").toLowerCase() === "playing") ? 1.0 : 0.0
         Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.InOutQuad } }
         Row {
