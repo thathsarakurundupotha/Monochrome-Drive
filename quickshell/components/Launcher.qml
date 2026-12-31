@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import qs.Colors 1.0
 
 FloatingWindow {
     id: root
@@ -80,9 +81,9 @@ FloatingWindow {
 
     Rectangle {
         anchors.fill: parent
-        color: "#18181b"
+        color: Colors.bg
         border.width: 1
-        border.color: "#3f3f42"
+        border.color: Colors.surfaceAlt
     }
 
     ColumnLayout {
@@ -92,7 +93,7 @@ FloatingWindow {
 
         Text {
             text: "APPLICATIONS"
-            color: "#7a7c7d"
+            color: Colors.muted
             font.family: "Iosevka NFP"
             font.pixelSize: 10
             font.letterSpacing: 2
@@ -103,9 +104,9 @@ FloatingWindow {
             Layout.fillWidth: true
             Layout.preferredHeight: 42
             radius: 0
-            color: "#18181b"
+            color: Colors.bg
             border.width: 1
-            border.color: search.activeFocus ? "#b2b2b2" : "#3f3f42"
+            border.color: search.activeFocus ? Colors.accent : Colors.surfaceAlt
 
             TextField {
                 id: search
@@ -114,10 +115,10 @@ FloatingWindow {
                 leftPadding: 12
                 rightPadding: 12
                 placeholderText: "Search applications..."
-                placeholderTextColor: "#7a7c7d"
-                color: "#e5e7eb"
-                selectionColor: "#b2b2b2"
-                selectedTextColor: "#18181b"
+                placeholderTextColor: Colors.muted
+                color: Colors.text
+                selectionColor: Colors.accent
+                selectedTextColor: Colors.bg
                 background: null
                 font.family: "Iosevka NFP"
                 font.pixelSize: 13
@@ -153,7 +154,7 @@ FloatingWindow {
                 width: appList.width
                 height: 37
                 radius: 0
-                color: index === root.selectedIndex ? "#3f3f42" : "transparent"
+                color: index === root.selectedIndex ? Colors.surfaceAlt : "transparent"
 
                 Text {
                     anchors.fill: parent
@@ -161,7 +162,7 @@ FloatingWindow {
                     anchors.rightMargin: 11
                     verticalAlignment: Text.AlignVCenter
                     text: modelData.name
-                    color: index === root.selectedIndex ? "#ffffff" : "#e5e7eb"
+                    color: index === root.selectedIndex ? Colors.white : Colors.text
                     font.family: "Iosevka NFP"
                     font.pixelSize: 13
                     elide: Text.ElideRight
@@ -183,7 +184,7 @@ FloatingWindow {
                 contentItem: Rectangle {
                     implicitWidth: 3
                     radius: 0
-                    color: "#7a7c7d"
+                    color: Colors.muted
                 }
             }
 
@@ -191,7 +192,7 @@ FloatingWindow {
                 anchors.centerIn: parent
                 visible: root.filteredApps.length === 0
                 text: "No applications found"
-                color: "#7a7c7d"
+                color: Colors.muted
                 font.family: "Iosevka NFP"
                 font.pixelSize: 12
             }
@@ -200,21 +201,21 @@ FloatingWindow {
         Rectangle {
             Layout.fillWidth: true
             height: 1
-            color: "#3f3f42"
+            color: Colors.surfaceAlt
         }
 
         RowLayout {
             Layout.fillWidth: true
             Text {
                 text: root.filteredApps.length + " applications"
-                color: "#7a7c7d"
+                color: Colors.muted
                 font.family: "Iosevka NFP"
                 font.pixelSize: 10
             }
             Item { Layout.fillWidth: true }
             Text {
                 text: "↑ ↓ Navigate    Enter Launch    Esc Close"
-                color: "#7a7c7d"
+                color: Colors.muted
                 font.family: "Iosevka NFP"
                 font.pixelSize: 9
             }

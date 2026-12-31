@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
+import qs.Colors 1.0
 
 PanelWindow {
     id: root
@@ -42,9 +43,9 @@ PanelWindow {
                 width: 380
                 height: Math.min(cardColumn.implicitHeight + 22, 180)
                 radius: 0
-                color: "#18181b"
+                color: Colors.bg
                 border.width: 1
-                border.color: "#3f3f42"
+                border.color: Colors.surfaceAlt
                 x: (width + 18)
 
                 Behavior on x {
@@ -62,14 +63,14 @@ PanelWindow {
                         Text {
                             Layout.fillWidth: true
                             text: modelData.appName || "Notification"
-                            color: "#7a7c7d"
+                            color: Colors.muted
                             font.family: "Iosevka NFP"
                             font.pixelSize: 10
                             elide: Text.ElideRight
                         }
                         Text {
                             text: "DISMISS"
-                            color: "#b2b2b2"
+                            color: Colors.accent
                             font.family: "Iosevka NFP"
                             font.pixelSize: 9
                             TapHandler { onTapped: { card.x = card.width + 18; dismissDelay.start() } }
@@ -79,7 +80,7 @@ PanelWindow {
                     Text {
                         Layout.fillWidth: true
                         text: modelData.summary
-                        color: "#e5e7eb"
+                        color: Colors.text
                         font.family: "Iosevka NFP"
                         font.pixelSize: 13
                         font.weight: Font.DemiBold
@@ -89,7 +90,7 @@ PanelWindow {
                     Text {
                         Layout.fillWidth: true
                         text: modelData.body
-                        color: "#b2b2b2"
+                        color: Colors.accent
                         font.family: "Iosevka NFP"
                         font.pixelSize: 11
                         wrapMode: Text.Wrap

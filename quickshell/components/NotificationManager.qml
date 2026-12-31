@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
+import qs.Colors 1.0
 
 FloatingWindow {
     id: root
@@ -16,7 +17,7 @@ FloatingWindow {
        root.visible = false
     }
 
-    Rectangle { anchors.fill: parent; color: "#18181b"; radius: 0; border.width: 1; border.color: "#3f3f42" }
+    Rectangle { anchors.fill: parent; color: Colors.bg; radius: 0; border.width: 1; border.color: Colors.surfaceAlt }
 
     ColumnLayout {
         anchors.fill: parent
@@ -27,13 +28,13 @@ FloatingWindow {
             Layout.fillWidth: true
             ColumnLayout {
                 spacing: 2
-                Text { text: "NOTIFICATIONS"; color: "#e5e7eb"; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
-                Text { text: root.service.history.length + " stored notifications"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 13 }
+                Text { text: "NOTIFICATIONS"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
+                Text { text: root.service.history.length + " stored notifications"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 13 }
             }
             Item { Layout.fillWidth: true }
             Text {
                 text: "CLEAR ALL"
-                color: "#b2b2b2"
+                color: Colors.accent
                 font.family: "Iosevka NFP"
                 font.pixelSize: 12
                 TapHandler {
@@ -42,7 +43,7 @@ FloatingWindow {
             }
             Text {
                 text: "ESC"
-                color: "#7a7c7d"
+                color: Colors.muted
                 font.family: "Iosevka NFP"
                 font.pixelSize: 12
                 TapHandler { onTapped: root.visible = false }
@@ -61,9 +62,9 @@ FloatingWindow {
                 width: ListView.view.width
                 height: 88
                 radius: 0
-                color: "#18181b"
+                color: Colors.bg
                 border.width: 1
-                border.color: "#3f3f42"
+                border.color: Colors.surfaceAlt
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -71,10 +72,10 @@ FloatingWindow {
                     spacing: 4
                     RowLayout {
                         Layout.fillWidth: true
-                        Text { Layout.fillWidth: true; text: modelData.appName || "Notification"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12 }
+                        Text { Layout.fillWidth: true; text: modelData.appName || "Notification"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12 }
                         Text {
                             text: "DISMISS"
-                            color: "#b2b2b2"
+                            color: Colors.accent
                             font.family: "Iosevka NFP"
                             font.pixelSize: 11
                              TapHandler {
@@ -84,8 +85,8 @@ FloatingWindow {
                             }
                         }
                     }
-                    Text { Layout.fillWidth: true; text: modelData.summary; color: "#e5e7eb"; font.family: "Iosevka NFP"; font.pixelSize: 14; font.weight: Font.DemiBold; elide: Text.ElideRight }
-                    Text { Layout.fillWidth: true; text: modelData.body; color: "#b2b2b2"; font.family: "Iosevka NFP"; font.pixelSize: 12; maximumLineCount: 2; elide: Text.ElideRight; textFormat: Text.PlainText }
+                    Text { Layout.fillWidth: true; text: modelData.summary; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 14; font.weight: Font.DemiBold; elide: Text.ElideRight }
+                    Text { Layout.fillWidth: true; text: modelData.body; color: Colors.accent; font.family: "Iosevka NFP"; font.pixelSize: 12; maximumLineCount: 2; elide: Text.ElideRight; textFormat: Text.PlainText }
                 }
             }
 
@@ -93,7 +94,7 @@ FloatingWindow {
                 anchors.centerIn: parent
                 visible: root.service.history.length === 0
                 text: "No notifications"
-                color: "#7a7c7d"
+                color: Colors.muted
                 font.family: "Iosevka NFP"
                 font.pixelSize: 14
             }

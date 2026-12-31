@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
+import qs.Colors 1.0
 
 FloatingWindow {
     id: root
@@ -60,10 +61,10 @@ FloatingWindow {
 
     Rectangle {
         anchors.fill: parent
-        color: "#18181b"
+        color: Colors.bg
         radius: 0
         border.width: 1
-        border.color: "#3f3f42"
+        border.color: Colors.surfaceAlt
     }
 
     ColumnLayout {
@@ -75,11 +76,11 @@ FloatingWindow {
             Layout.fillWidth: true
             ColumnLayout {
                 spacing: 2
-                Text { text: "MEDIA"; color: "#e5e7eb"; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
-                Text { text: root.statusText === "Playing" ? "Now playing" : "Paused"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 13 }
+                Text { text: "MEDIA"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
+                Text { text: root.statusText === "Playing" ? "Now playing" : "Paused"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 13 }
             }
             Item { Layout.fillWidth: true }
-            Text { text: "ESC"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12 }
+            Text { text: "ESC"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12 }
         }
 
         Image {
@@ -94,7 +95,7 @@ FloatingWindow {
 
         Text {
             text: root.titleText
-            color: "#e5e7eb"
+            color: Colors.text
             font.family: "Iosevka NFP"
             font.pixelSize: 24
             font.weight: Font.DemiBold
@@ -104,14 +105,14 @@ FloatingWindow {
 
         Text {
             text: root.artistText
-            color: "#b2b2b2"
+            color: Colors.accent
             font.family: "Iosevka NFP"
             font.pixelSize: 16
             elide: Text.ElideRight
             wrapMode: Text.NoWrap
         }
 
-        Rectangle { Layout.fillWidth: true; height: 1; color: "#3f3f42" }
+        Rectangle { Layout.fillWidth: true; height: 1; color: Colors.surfaceAlt }
 
         RowLayout {
             Layout.fillWidth: true
@@ -121,12 +122,12 @@ FloatingWindow {
                 text: root.statusText === "Playing" ? "󰐊" : "󰐊"
                 font.family: "Material Symbols Rounded"
                 font.pixelSize: 18
-                color: "#b2b2b2"
+                color: Colors.accent
             }
 
             Text {
                 text: root.statusText === "Playing" ? "Playing" : "Paused"
-                color: "#e5e7eb"
+                color: Colors.text
                 font.family: "Iosevka NFP"
                 font.pixelSize: 15
             }

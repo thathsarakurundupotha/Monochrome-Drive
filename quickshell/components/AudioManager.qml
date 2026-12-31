@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Pipewire
+import qs.Colors 1.0
 
 FloatingWindow {
     id: root
@@ -24,10 +25,10 @@ FloatingWindow {
 
     Rectangle {
         anchors.fill: parent
-        color: "#18181b"
+        color: Colors.bg
         radius: 0
         border.width: 1
-        border.color: "#3f3f42"
+        border.color: Colors.surfaceAlt
     }
 
     ColumnLayout {
@@ -39,42 +40,42 @@ FloatingWindow {
             Layout.fillWidth: true
             ColumnLayout {
                 spacing: 2
-                Text { text: "AUDIO"; color: "#e5e7eb"; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
-                Text { text: Pipewire.ready ? "PipeWire connected" : "Connecting to PipeWire..."; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 13 }
+                Text { text: "AUDIO"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
+                Text { text: Pipewire.ready ? "PipeWire connected" : "Connecting to PipeWire..."; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 13 }
             }
             Item { Layout.fillWidth: true }
-            Text { text: "ESC"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12 }
+            Text { text: "ESC"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12 }
         }
 
         TextField {
             id: filterField
             Layout.fillWidth: true
             placeholderText: "Filter devices..."
-            placeholderTextColor: "#7a7c7d"
-            color: "#e5e7eb"
-            selectionColor: "#b2b2b2"
-            selectedTextColor: "#18181b"
-            background: Rectangle { color: "#18181b"; radius: 0; border.width: 1; border.color: filterField.activeFocus ? "#b2b2b2" : "#3f3f42" }
+            placeholderTextColor: Colors.muted
+            color: Colors.text
+            selectionColor: Colors.accent
+            selectedTextColor: Colors.bg
+            background: Rectangle { color: Colors.bg; radius: 0; border.width: 1; border.color: filterField.activeFocus ? Colors.accent : Colors.surfaceAlt }
             font.family: "Iosevka NFP"
             font.pixelSize: 15
             Keys.onEscapePressed: root.visible = false
         }
 
-        Text { text: "OUTPUT"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
+        Text { text: "OUTPUT"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
 
         RowLayout {
             Layout.fillWidth: true
             Text {
                 Layout.fillWidth: true
                 text: Pipewire.defaultAudioSink ? Pipewire.defaultAudioSink.description : "No output device"
-                color: "#e5e7eb"
+                color: Colors.text
                 font.family: "Iosevka NFP"
                 font.pixelSize: 15
                 elide: Text.ElideRight
             }
             Text {
                 text: Pipewire.defaultAudioSink && Pipewire.defaultAudioSink.audio ? Math.round(Pipewire.defaultAudioSink.audio.volume * 100) + "%" : "—"
-                color: "#b2b2b2"
+                color: Colors.accent
                 font.family: "Iosevka NFP"
                 font.pixelSize: 14
             }
@@ -92,12 +93,12 @@ FloatingWindow {
             background: Rectangle {
                 implicitWidth: 200
                 implicitHeight: 4
-                color: "#3f3f42"
+                color: Colors.surfaceAlt
                 radius: 2
                 Rectangle {
                     width: parent.visualPosition * parent.width
                     height: parent.height
-                    color: "#b2b2b2"
+                    color: Colors.accent
                     radius: 2
                 }
             }
@@ -107,24 +108,24 @@ FloatingWindow {
                 implicitWidth: 14
                 implicitHeight: 14
                 radius: 7
-                color: "#ffffff"
-                border.color: "#b2b2b2"
+                color: Colors.white
+                border.color: Colors.accent
             }
         }
 
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "Mute output"; color: "#e5e7eb"; font.family: "Iosevka NFP"; font.pixelSize: 14 }
+            Text { text: "Mute output"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 14 }
             Rectangle {
                 width: 70; height: 24
                 radius: 4
-                color: (Pipewire.defaultAudioSink && Pipewire.defaultAudioSink.audio && Pipewire.defaultAudioSink.audio.muted) ? "#3f3f42" : "#18181b"
+                color: (Pipewire.defaultAudioSink && Pipewire.defaultAudioSink.audio && Pipewire.defaultAudioSink.audio.muted) ? Colors.surfaceAlt : Colors.bg
                 border.width: 1
-                border.color: "#3f3f42"
+                border.color: Colors.surfaceAlt
                 Text {
                     anchors.centerIn: parent
                     text: (Pipewire.defaultAudioSink && Pipewire.defaultAudioSink.audio && Pipewire.defaultAudioSink.audio.muted) ? "ON" : "OFF"
-                    color: "#e5e7eb"
+                    color: Colors.text
                     font.family: "Iosevka NFP"
                     font.pixelSize: 12
                     font.weight: Font.Medium
@@ -135,22 +136,22 @@ FloatingWindow {
             }
         }
 
-        Rectangle { Layout.fillWidth: true; height: 1; color: "#3f3f42" }
+        Rectangle { Layout.fillWidth: true; height: 1; color: Colors.surfaceAlt }
 
-        Text { text: "INPUT"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
+        Text { text: "INPUT"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
         RowLayout {
             Layout.fillWidth: true
             Text {
                 Layout.fillWidth: true
                 text: Pipewire.defaultAudioSource ? Pipewire.defaultAudioSource.description : "No input device"
-                color: "#e5e7eb"
+                color: Colors.text
                 font.family: "Iosevka NFP"
                 font.pixelSize: 15
                 elide: Text.ElideRight
             }
             Text {
                 text: Pipewire.defaultAudioSource && Pipewire.defaultAudioSource.audio ? Math.round(Pipewire.defaultAudioSource.audio.volume * 100) + "%" : "—"
-                color: "#b2b2b2"
+                color: Colors.accent
                 font.family: "Iosevka NFP"
                 font.pixelSize: 14
             }
@@ -166,12 +167,12 @@ FloatingWindow {
             background: Rectangle {
                 implicitWidth: 200
                 implicitHeight: 4
-                color: "#3f3f42"
+                color: Colors.surfaceAlt
                 radius: 2
                 Rectangle {
                     width: parent.visualPosition * parent.width
                     height: parent.height
-                    color: "#b2b2b2"
+                    color: Colors.accent
                     radius: 2
                 }
             }
@@ -181,23 +182,23 @@ FloatingWindow {
                 implicitWidth: 14
                 implicitHeight: 14
                 radius: 7
-                color: "#ffffff"
-                border.color: "#b2b2b2"
+                color: Colors.white
+                border.color: Colors.accent
             }
         }
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "Mute input"; color: "#e5e7eb"; font.family: "Iosevka NFP"; font.pixelSize: 14 }
+            Text { text: "Mute input"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 14 }
             Rectangle {
                 width: 70; height: 24
                 radius: 4
-                color: (Pipewire.defaultAudioSource && Pipewire.defaultAudioSource.audio && Pipewire.defaultAudioSource.audio.muted) ? "#3f3f42" : "#18181b"
+                color: (Pipewire.defaultAudioSource && Pipewire.defaultAudioSource.audio && Pipewire.defaultAudioSource.audio.muted) ? Colors.surfaceAlt : Colors.bg
                 border.width: 1
-                border.color: "#3f3f42"
+                border.color: Colors.surfaceAlt
                 Text {
                     anchors.centerIn: parent
                     text: (Pipewire.defaultAudioSource && Pipewire.defaultAudioSource.audio && Pipewire.defaultAudioSource.audio.muted) ? "ON" : "OFF"
-                    color: "#e5e7eb"
+                    color: Colors.text
                     font.family: "Iosevka NFP"
                     font.pixelSize: 12
                     font.weight: Font.Medium
@@ -208,9 +209,9 @@ FloatingWindow {
             }
         }
 
-        Rectangle { Layout.fillWidth: true; height: 1; color: "#3f3f42" }
+        Rectangle { Layout.fillWidth: true; height: 1; color: Colors.surfaceAlt }
 
-        Text { text: "AVAILABLE OUTPUTS"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
+        Text { text: "AVAILABLE OUTPUTS"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
 
         property var sinkNodes: {
             var out = [];
@@ -242,14 +243,14 @@ FloatingWindow {
                 highlighted: ComboBox.highlightedIndex === index
                 contentItem: Text {
                     text: modelData.description
-                    color: highlighted ? "#18181b" : "#e5e7eb"
+                    color: highlighted ? Colors.bg : Colors.text
                     font.family: "Iosevka NFP"
                     font.pixelSize: 14
                     elide: Text.ElideRight
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: highlighted ? "#b2b2b2" : (modelData === Pipewire.defaultAudioSink ? "#3f3f42" : "transparent")
+                    color: highlighted ? Colors.accent : (modelData === Pipewire.defaultAudioSink ? Colors.surfaceAlt : "transparent")
                     radius: 4
                 }
             }
@@ -259,9 +260,9 @@ FloatingWindow {
                 implicitHeight: Math.min(contentItem.implicitHeight, 240)
                 padding: 4
                 background: Rectangle {
-                    color: "#18181b"
+                    color: Colors.bg
                     border.width: 1
-                    border.color: "#3f3f42"
+                    border.color: Colors.surfaceAlt
                     radius: 6
                 }
                 contentItem: ListView {
@@ -295,16 +296,16 @@ FloatingWindow {
                 topPadding: 6
                 bottomPadding: 6
                 text: (Pipewire.defaultAudioSink ? Pipewire.defaultAudioSink.description : "No output device")
-                color: "#e5e7eb"
+                color: Colors.text
                 font.family: "Iosevka NFP"
                 font.pixelSize: 14
                 elide: Text.ElideRight
                 verticalAlignment: Text.AlignVCenter
             }
             background: Rectangle {
-                color: "#18181b"
+                color: Colors.bg
                 border.width: 1
-                border.color: "#3f3f42"
+                border.color: Colors.surfaceAlt
                 radius: 4
             }
         }

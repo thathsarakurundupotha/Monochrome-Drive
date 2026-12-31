@@ -6,6 +6,7 @@ import Quickshell.Services.Pipewire
 import Quickshell.Hyprland
 import Quickshell.Bluetooth
 import Quickshell.Networking
+import qs.Colors 1.0
 
 PanelWindow {
     id: bar
@@ -24,15 +25,15 @@ PanelWindow {
     }
 
     implicitHeight: 36
-    color: "#18181b"
+    color: Colors.bg
     exclusiveZone: implicitHeight
 
     // Palette
-    readonly property color bg: "#18181b"
-    readonly property color mutedBg: "#3f3f42"
-    readonly property color accent: "#b2b2b2"
-    readonly property color textColor: "#e5e7eb"
-    readonly property color muted: "#7a7c7d"
+    readonly property color bg: Colors.bg
+    readonly property color mutedBg: Colors.surfaceAlt
+    readonly property color accent: Colors.accent
+    readonly property color textColor: Colors.text
+    readonly property color muted: Colors.muted
 
     // Font and Size
     readonly property string globalFont: "Iosevka NFP"
@@ -552,7 +553,7 @@ property var visBars: []
         id: kotofetchPopup
         implicitWidth: 1000
         implicitHeight: 360
-        color: "#18181b"
+        color: Colors.bg
         visible: false
 
         anchor {
@@ -565,12 +566,12 @@ property var visBars: []
             gravity: Edges.Top
         }
 
-        Rectangle {
-            id: kotofetchBg
-            anchors.fill: parent
-            color: "#18181b"
-            border.width: 1
-            border.color: "#3f3f42"
+            Rectangle {
+                id: kotofetchBg
+                anchors.fill: parent
+                color: Colors.bg
+                border.width: 1
+                border.color: Colors.surfaceAlt
 
             Text {
                 id: kotofetchText
@@ -616,7 +617,7 @@ property var visBars: []
         id: mediaPopup
         implicitWidth: 500
         implicitHeight: 300
-        color: "#18181b"
+        color: Colors.bg
         visible: false
 
         Keys.onEscapePressed: mediaPopup.visible = false
@@ -633,9 +634,9 @@ property var visBars: []
 
         Rectangle {
             anchors.fill: parent
-            color: "#18181b"
+            color: Colors.bg
             border.width: 1
-            border.color: "#3f3f42"
+            border.color: Colors.surfaceAlt
 
             ColumnLayout {
                 anchors.fill: parent
@@ -646,11 +647,11 @@ property var visBars: []
                     Layout.fillWidth: true
                     ColumnLayout {
                         spacing: 2
-                        Text { text: "MEDIA PLAYERS"; color: "#e5e7eb"; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
-                        Text { text: bar.mediaPlayers.length + " active"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 13 }
+                        Text { text: "MEDIA PLAYERS"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
+                        Text { text: bar.mediaPlayers.length + " active"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 13 }
                     }
                     Item { Layout.fillWidth: true }
-                    Text { text: "ESC"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12; MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: mediaPopup.visible = false } }
+                    Text { text: "ESC"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: mediaPopup.visible = false } }
                 }
 
                 ListView {
@@ -662,7 +663,7 @@ property var visBars: []
                     delegate: Rectangle {
                         width: ListView.view.width
                         height: 100
-                        color: "#3f3f42"
+                        color: Colors.surfaceAlt
                         radius: 6
 
                         ColumnLayout {
@@ -689,7 +690,7 @@ property var visBars: []
 
                                     Text {
                                          text: modelData.title || "No title"
-                                         color: "#e5e7eb"
+                                         color: Colors.text
                                          font.family: "Iosevka NFP"
                                          font.pixelSize: 12
                                          font.weight: Font.DemiBold
@@ -699,7 +700,7 @@ property var visBars: []
 
                                     Text {
                                          text: modelData.artist || ""
-                                         color: "#b2b2b2"
+                                         color: Colors.accent
                                          font.family: "Iosevka NFP"
                                          font.pixelSize: 10
                                          elide: Text.ElideRight
@@ -708,7 +709,7 @@ property var visBars: []
 
                                     Text {
                                         text: (modelData.status || "") + "  ·  " + (modelData.name || "")
-                                        color: "#7a7c7d"
+                                        color: Colors.muted
                                         font.family: "Iosevka NFP"
                                         font.pixelSize: 12
                                         elide: Text.ElideRight
@@ -734,7 +735,7 @@ property var visBars: []
                                             text: "󰒮"
                                             font.family: "Material Symbols Rounded"
                                             font.pixelSize: 14
-                                            color: "#e5e7eb"
+                                            color: Colors.text
                                         }
 
                                         MouseArea {
@@ -758,7 +759,7 @@ property var visBars: []
                                             text: modelData.status === "Playing" ? "󰏤" : "󰐊"
                                             font.family: "Material Symbols Rounded"
                                             font.pixelSize: 14
-                                            color: "#e5e7eb"
+                                            color: Colors.text
                                         }
 
                                         MouseArea {
@@ -782,7 +783,7 @@ property var visBars: []
                                             text: "󰒭"
                                             font.family: "Material Symbols Rounded"
                                             font.pixelSize: 14
-                                            color: "#e5e7eb"
+                                            color: Colors.text
                                         }
 
                                         MouseArea {
@@ -804,7 +805,7 @@ property var visBars: []
                                 Rectangle {
                                     width: modelData.length > 0 ? (modelData.position / modelData.length) * parent.width : 0
                                     height: parent.height
-                                    color: "#b2b2b2"
+                                    color: Colors.accent
                                     radius: 2
 
                                     MouseArea {

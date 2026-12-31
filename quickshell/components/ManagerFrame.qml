@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import qs.Colors 1.0
 
 Rectangle {
     id: root
@@ -13,9 +14,9 @@ Rectangle {
     width: 520
     height: 560
     radius: 0
-    color: "#18181b"
+    color: Colors.bg
     border.width: 1
-    border.color: "#3f3f42"
+    border.color: Colors.surfaceAlt
 
     ColumnLayout {
         anchors.fill: parent
@@ -28,7 +29,7 @@ Rectangle {
                 spacing: 2
                 Text {
                     text: root.heading
-                    color: "#e5e7eb"
+                    color: Colors.text
                     font.family: "Iosevka NFP"
                     font.pixelSize: 15
                     font.weight: Font.DemiBold
@@ -36,7 +37,7 @@ Rectangle {
                 }
                 Text {
                     text: root.subheading
-                    color: "#7a7c7d"
+                    color: Colors.muted
                     font.family: "Iosevka NFP"
                     font.pixelSize: 13
                 }
@@ -44,7 +45,7 @@ Rectangle {
             Item { Layout.fillWidth: true }
             Text {
                 text: "ESC"
-                color: "#7a7c7d"
+                color: Colors.muted
                 font.family: "Iosevka NFP"
                 font.pixelSize: 12
             }
@@ -54,9 +55,9 @@ Rectangle {
             Layout.fillWidth: true
             height: 40
             radius: 0
-            color: "#18181b"
+            color: Colors.bg
             border.width: 1
-            border.color: search.activeFocus ? "#b2b2b2" : "#3f3f42"
+            border.color: search.activeFocus ? Colors.accent : Colors.surfaceAlt
 
             TextField {
                 id: search
@@ -64,10 +65,10 @@ Rectangle {
                 leftPadding: 11
                 rightPadding: 11
                 placeholderText: "Filter..."
-                placeholderTextColor: "#7a7c7d"
-                color: "#e5e7eb"
-                selectionColor: "#b2b2b2"
-                selectedTextColor: "#18181b"
+                placeholderTextColor: Colors.muted
+                color: Colors.text
+                selectionColor: Colors.accent
+                selectedTextColor: Colors.bg
                 background: null
                 font.family: "Iosevka NFP"
                 font.pixelSize: 15
@@ -84,14 +85,14 @@ Rectangle {
         Rectangle {
             Layout.fillWidth: true
             height: 1
-            color: "#3f3f42"
+            color: Colors.surfaceAlt
         }
 
         RowLayout {
             Layout.fillWidth: true
             Text {
                 text: "MONOCHROME"
-                color: "#7a7c7d"
+                color: Colors.muted
                 font.family: "Iosevka NFP"
                 font.pixelSize: 11
                 font.letterSpacing: 1.2
@@ -99,7 +100,7 @@ Rectangle {
             Item { Layout.fillWidth: true }
             Text {
                 text: "↑ ↓  SELECT     ENTER  APPLY"
-                color: "#7a7c7d"
+                color: Colors.muted
                 font.family: "Iosevka NFP"
                 font.pixelSize: 11
             }

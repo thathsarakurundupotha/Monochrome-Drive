@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Networking
+import qs.Colors 1.0
 
 FloatingWindow {
     id: root
@@ -74,7 +75,7 @@ FloatingWindow {
     property var pendingNetwork: null
     property string password: ""
 
-    Rectangle { anchors.fill: parent; color: "#18181b"; radius: 0; border.width: 1; border.color: "#3f3f42" }
+    Rectangle { anchors.fill: parent; color: Colors.bg; radius: 0; border.width: 1; border.color: Colors.surfaceAlt }
 
     ColumnLayout {
         anchors.fill: parent
@@ -85,7 +86,7 @@ FloatingWindow {
             Layout.fillWidth: true
             ColumnLayout {
                 spacing: 2
-                Text { text: "NETWORK"; color: "#e5e7eb"; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
+                Text { text: "NETWORK"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
                 Text {
                     text: {
                         for (let i = 0; i < Networking.devices.length; ++i) {
@@ -94,21 +95,21 @@ FloatingWindow {
                         }
                         return "Not connected"
                     }
-                    color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 13
+                    color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 13
                 }
             }
             Item { Layout.fillWidth: true }
-            Text { text: "WI-FI"; color: "#b2b2b2"; font.family: "Iosevka NFP"; font.pixelSize: 12 }
+            Text { text: "WI-FI"; color: Colors.accent; font.family: "Iosevka NFP"; font.pixelSize: 12 }
             Rectangle {
                 width: 70; height: 24
                 radius: 4
-                color: Networking.wifiEnabled ? "#3f3f42" : "#18181b"
+                color: Networking.wifiEnabled ? Colors.surfaceAlt : Colors.bg
                 border.width: 1
-                border.color: "#3f3f42"
+                border.color: Colors.surfaceAlt
                 Text {
                     anchors.centerIn: parent
                     text: Networking.wifiEnabled ? "ON" : "OFF"
-                    color: "#e5e7eb"
+                    color: Colors.text
                     font.family: "Iosevka NFP"
                     font.pixelSize: 12
                     font.weight: Font.Medium
@@ -122,11 +123,11 @@ FloatingWindow {
         // Ethernet / wired connection
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "ETHERNET"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
+            Text { text: "ETHERNET"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
             Item { Layout.fillWidth: true }
             Text {
                 text: root.ethernetConnected ? "CONNECTED" : "DISCONNECTED"
-                color: root.ethernetConnected ? "#b2b2b2" : "#7a7c7d"
+                color: root.ethernetConnected ? Colors.accent : Colors.muted
                 font.family: "Iosevka NFP"
                 font.pixelSize: 12
                 TapHandler {
@@ -151,7 +152,7 @@ FloatingWindow {
                 height: modelData.connected ? 46 : 0
                 visible: height > 0
                 radius: 0
-                color: modelData.connected ? "#3f3f42" : "transparent"
+                color: modelData.connected ? Colors.surfaceAlt : "transparent"
 
                 RowLayout {
                     anchors.fill: parent
@@ -160,14 +161,14 @@ FloatingWindow {
                     Text {
                         Layout.fillWidth: true
                         text: modelData.name
-                        color: "#e5e7eb"
+                        color: Colors.text
                         font.family: "Iosevka NFP"
                         font.pixelSize: 14
                         elide: Text.ElideRight
                     }
                     Text {
                         text: modelData.connected ? "CONNECTED" : "CONNECT"
-                        color: "#b2b2b2"
+                        color: Colors.accent
                         font.family: "Iosevka NFP"
                         font.pixelSize: 11
                         TapHandler {
@@ -187,9 +188,9 @@ FloatingWindow {
             id: search
             Layout.fillWidth: true
             placeholderText: "Filter networks..."
-            placeholderTextColor: "#7a7c7d"
-            color: "#e5e7eb"
-            background: Rectangle { color: "#18181b"; radius: 0; border.width: 1; border.color: search.activeFocus ? "#b2b2b2" : "#3f3f42" }
+            placeholderTextColor: Colors.muted
+            color: Colors.text
+            background: Rectangle { color: Colors.bg; radius: 0; border.width: 1; border.color: search.activeFocus ? Colors.accent : Colors.surfaceAlt }
             font.family: "Iosevka NFP"
             font.pixelSize: 15
             Keys.onEscapePressed: root.visible = false
@@ -197,11 +198,11 @@ FloatingWindow {
 
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "AVAILABLE NETWORKS"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
+            Text { text: "AVAILABLE NETWORKS"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
             Item { Layout.fillWidth: true }
             Text {
                 text: "REFRESH"
-                color: "#b2b2b2"
+                color: Colors.accent
                 font.family: "Iosevka NFP"
                 font.pixelSize: 12
                 TapHandler {
@@ -226,7 +227,7 @@ FloatingWindow {
                 height: (!search.text || modelData.name.toLowerCase().includes(search.text.toLowerCase())) ? 42 : 0
                 visible: height > 0
                 radius: 0
-                color: modelData.connected ? "#3f3f42" : "transparent"
+                color: modelData.connected ? Colors.surfaceAlt : "transparent"
 
                 RowLayout {
                     anchors.fill: parent
@@ -235,20 +236,20 @@ FloatingWindow {
                     Text {
                         Layout.fillWidth: true
                         text: modelData.name
-                        color: "#e5e7eb"
+                        color: Colors.text
                         font.family: "Iosevka NFP"
                         font.pixelSize: 14
                         elide: Text.ElideRight
                     }
                     Text {
                         text: Math.round((modelData.signalStrength || 0) * 100) + "%"
-                        color: "#7a7c7d"
+                        color: Colors.muted
                         font.family: "Iosevka NFP"
                         font.pixelSize: 12
                     }
                     Text {
                         text: modelData.connected ? "CONNECTED" : (modelData.known ? "CONNECT" : "SELECT")
-                        color: "#b2b2b2"
+                        color: Colors.accent
                         font.family: "Iosevka NFP"
                         font.pixelSize: 11
                         TapHandler {
@@ -273,13 +274,13 @@ FloatingWindow {
             visible: root.pendingNetwork !== null
             height: visible ? 104 : 0
             radius: 0
-            color: "#18181b"
+            color: Colors.bg
             border.width: 1
-            border.color: "#3f3f42"
+            border.color: Colors.surfaceAlt
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 10
-                Text { text: "Password for " + (root.pendingNetwork ? root.pendingNetwork.name : ""); color: "#e5e7eb"; font.family: "Iosevka NFP"; font.pixelSize: 13 }
+                Text { text: "Password for " + (root.pendingNetwork ? root.pendingNetwork.name : ""); color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 13 }
                 RowLayout {
                     Layout.fillWidth: true
                     TextField {
@@ -287,13 +288,13 @@ FloatingWindow {
                         Layout.fillWidth: true
                         placeholderText: "Network password"
                         echoMode: TextInput.Password
-                        color: "#e5e7eb"
-                        background: Rectangle { color: "#18181b"; border.width: 1; border.color: "#3f3f42"; radius: 0 }
+                        color: Colors.text
+                        background: Rectangle { color: Colors.bg; border.width: 1; border.color: Colors.surfaceAlt; radius: 0 }
                         onTextChanged: root.password = text
                     }
                     Text {
                         text: "CONNECT"
-                        color: "#b2b2b2"
+                        color: Colors.accent
                         font.pixelSize: 12
                         TapHandler {
                             onTapped: {
@@ -306,7 +307,7 @@ FloatingWindow {
                     }
                     Text {
                         text: "CANCEL"
-                        color: "#7a7c7d"
+                        color: Colors.muted
                         font.pixelSize: 12
                         TapHandler { onTapped: root.pendingNetwork = null }
                     }
@@ -314,7 +315,7 @@ FloatingWindow {
             }
         }
 
-        Text { text: "Ethernet connections can be connected/disconnected above."; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12 }
+        Text { text: "Ethernet connections can be connected/disconnected above."; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12 }
     }
     Keys.onEscapePressed: root.visible = false
 }

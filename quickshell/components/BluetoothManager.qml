@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Bluetooth
+import qs.Colors 1.0
 
 FloatingWindow {
     id: root
@@ -20,7 +21,7 @@ FloatingWindow {
     property string filter: ""
     readonly property var adapter: Bluetooth.defaultAdapter
 
-    Rectangle { anchors.fill: parent; color: "#18181b"; radius: 0; border.width: 1; border.color: "#3f3f42" }
+    Rectangle { anchors.fill: parent; color: Colors.bg; radius: 0; border.width: 1; border.color: Colors.surfaceAlt }
 
     ColumnLayout {
         anchors.fill: parent
@@ -31,21 +32,21 @@ FloatingWindow {
             Layout.fillWidth: true
             ColumnLayout {
                 spacing: 2
-                Text { text: "BLUETOOTH"; color: "#e5e7eb"; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
-                Text { text: root.adapter ? root.adapter.name + " · " + (root.adapter.enabled ? "On" : "Off") : "No adapter detected"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 13 }
+                Text { text: "BLUETOOTH"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
+                Text { text: root.adapter ? root.adapter.name + " · " + (root.adapter.enabled ? "On" : "Off") : "No adapter detected"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 13 }
               }
             Item {Layout.fillWidth: true}  
             Rectangle {
                 width: 70; height: 24
                 radius: 4
                 enabled: !!root.adapter
-                color: (root.adapter && root.adapter.enabled) ? "#3f3f42" : "#18181b"
+                color: (root.adapter && root.adapter.enabled) ? Colors.surfaceAlt : Colors.bg
                 border.width: 1
-                border.color: "#3f3f42"
+                border.color: Colors.surfaceAlt
                 Text {
                     anchors.centerIn: parent
                     text: (root.adapter && root.adapter.enabled) ? "ON" : "OFF"
-                    color: (root.adapter ? "#e5e7eb" : "#7a7c7d")
+                    color: (root.adapter ? Colors.text : Colors.muted)
                     font.family: "Iosevka NFP"
                     font.pixelSize: 12
                     font.weight: Font.Medium
@@ -60,9 +61,9 @@ FloatingWindow {
             id: search
             Layout.fillWidth: true
             placeholderText: "Filter devices..."
-            placeholderTextColor: "#7a7c7d"
-            color: "#e5e7eb"
-            background: Rectangle { color: "#18181b"; radius: 0; border.width: 1; border.color: search.activeFocus ? "#b2b2b2" : "#3f3f42" }
+            placeholderTextColor: Colors.muted
+            color: Colors.text
+            background: Rectangle { color: Colors.bg; radius: 0; border.width: 1; border.color: search.activeFocus ? Colors.accent : Colors.surfaceAlt }
             font.family: "Iosevka NFP"
             font.pixelSize: 15
             Keys.onEscapePressed: root.visible = false
@@ -70,11 +71,11 @@ FloatingWindow {
 
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "DEVICES"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
+            Text { text: "DEVICES"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
             Item { Layout.fillWidth: true }
             Text {
                 text: root.adapter && root.adapter.discovering ? "SCANNING" : "SCAN"
-                color: "#b2b2b2"
+                color: Colors.accent
                 font.family: "Iosevka NFP"
                 font.pixelSize: 12
             }
@@ -82,13 +83,13 @@ FloatingWindow {
                 width: 70; height: 24
                 radius: 4
                 enabled: !!(root.adapter && root.adapter.enabled)
-                color: (root.adapter && root.adapter.discovering) ? "#3f3f42" : "#18181b"
+                color: (root.adapter && root.adapter.discovering) ? Colors.surfaceAlt : Colors.bg
                 border.width: 1
-                border.color: "#3f3f42"
+                border.color: Colors.surfaceAlt
                 Text {
                     anchors.centerIn: parent
                     text: (root.adapter && root.adapter.discovering) ? "ON" : "OFF"
-                    color: (root.adapter && root.adapter.enabled ? "#e5e7eb" : "#7a7c7d")
+                    color: (root.adapter && root.adapter.enabled ? Colors.text : Colors.muted)
                     font.family: "Iosevka NFP"
                     font.pixelSize: 12
                     font.weight: Font.Medium
@@ -112,7 +113,7 @@ FloatingWindow {
                 height: (!search.text || (modelData.name || modelData.deviceName).toLowerCase().includes(search.text.toLowerCase())) ? 56 : 0
                 visible: height > 0
                 radius: 0
-                color: modelData.connected ? "#3f3f42" : "transparent"
+                color: modelData.connected ? Colors.surfaceAlt : "transparent"
 
                 RowLayout {
                     anchors.fill: parent
@@ -122,15 +123,15 @@ FloatingWindow {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 2
-                        Text { text: modelData.name || modelData.deviceName; color: "#e5e7eb"; font.family: "Iosevka NFP"; font.pixelSize: 14; elide: Text.ElideRight }
+                        Text { text: modelData.name || modelData.deviceName; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 14; elide: Text.ElideRight }
                         Text {
                             text: modelData.connected ? "Connected" : (modelData.paired ? "Paired" : "Available")
-                            color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12
+                            color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12
                         }
                     }
                     Text {
                         text: modelData.connected ? "DISCONNECT" : (modelData.paired ? "CONNECT" : "PAIR")
-                        color: "#b2b2b2"
+                        color: Colors.accent
                         font.family: "Iosevka NFP"
                         font.pixelSize: 11
                         TapHandler {
@@ -144,7 +145,7 @@ FloatingWindow {
                     Text {
                         text: "FORGET"
                         visible: modelData.paired
-                        color: "#7a7c7d"
+                        color: Colors.muted
                         font.family: "Iosevka NFP"
                         font.pixelSize: 11
                         TapHandler { onTapped: modelData.forget() }
@@ -153,7 +154,7 @@ FloatingWindow {
             }
         }
 
-        Text { text: "Pairing support depends on the device and BlueZ."; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12 }
+        Text { text: "Pairing support depends on the device and BlueZ."; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12 }
     }
     Keys.onEscapePressed: root.visible = false
 }
