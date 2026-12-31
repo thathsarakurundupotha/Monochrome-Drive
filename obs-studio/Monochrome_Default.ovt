@@ -1,0 +1,44 @@
+@OBSThemeMeta {
+    name: 'Default';
+    id: 'com.obsproject.Monochrome.Default';
+    extends: 'com.obsproject.Monochrome';
+    author: 'Xurdejl';
+    dark: 'true';
+}
+
+@OBSThemeVars {
+    /* Monochrome palette matching quickshell/monochrome/Colors/Colors.qml */
+    --ctp_rosewater: #b2b2b2;
+    --ctp_flamingo: #b2b2b2;
+    --ctp_pink: #b2b2b2;
+    --ctp_mauve: #b2b2b2;
+    --ctp_red: #ef4444;
+    --ctp_maroon: #b2b2b2;
+    --ctp_peach: #ffffff;
+    --ctp_yellow: #ffffff;
+    --ctp_green: #b2b2b2;
+    --ctp_teal: #b2b2b2;
+    --ctp_sky: #b2b2b2;
+    --ctp_sapphire: #b2b2b2;
+    --ctp_blue: #b2b2b2;
+    --ctp_lavender: #ffffff;
+    --ctp_text: #e5e7eb;
+    --ctp_subtext1: #b2b2b2;
+    --ctp_subtext0: #7a7c7d;
+    --ctp_overlay2: #7a7c7d;
+    --ctp_overlay1: #7a7c7d;
+    --ctp_overlay0: #3f3f42;
+    --ctp_surface2: #18181b;
+    --ctp_surface1: #7a7c7d;
+    --ctp_surface0: #3f3f42;
+    --ctp_base: #18181b;
+    --ctp_mantle: #18181b;
+    --ctp_crust: #18181b;
+    --ctp_selection_background: #3f3f42;
+}
+
+/*
+ * VolumeMeter colors come from the monochrome palette in
+ * Monochrome.obt; no variant-specific overrides.
+ */
+

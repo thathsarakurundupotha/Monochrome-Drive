@@ -95,7 +95,7 @@ FloatingWindow {
             text: "APPLICATIONS"
             color: Colors.muted
             font.family: "Iosevka NFP"
-            font.pixelSize: 10
+            font.pixelSize: 14
             font.letterSpacing: 2
             font.weight: Font.DemiBold
         }
@@ -121,7 +121,7 @@ FloatingWindow {
                 selectedTextColor: Colors.bg
                 background: null
                 font.family: "Iosevka NFP"
-                font.pixelSize: 13
+                font.pixelSize: 15
                 onTextChanged: root.selectedIndex = 0
 
                 Keys.onDownPressed: {
@@ -164,7 +164,7 @@ FloatingWindow {
                     text: modelData.name
                     color: index === root.selectedIndex ? Colors.white : Colors.text
                     font.family: "Iosevka NFP"
-                    font.pixelSize: 13
+                    font.pixelSize: 15
                     elide: Text.ElideRight
                 }
 
@@ -194,7 +194,7 @@ FloatingWindow {
                 text: "No applications found"
                 color: Colors.muted
                 font.family: "Iosevka NFP"
-                font.pixelSize: 12
+                font.pixelSize: 14
             }
         }
 
@@ -210,14 +210,14 @@ FloatingWindow {
                 text: root.filteredApps.length + " applications"
                 color: Colors.muted
                 font.family: "Iosevka NFP"
-                font.pixelSize: 10
+                font.pixelSize: 14
             }
             Item { Layout.fillWidth: true }
             Text {
                 text: "↑ ↓ Navigate    Enter Launch    Esc Close"
                 color: Colors.muted
                 font.family: "Iosevka NFP"
-                font.pixelSize: 9
+                font.pixelSize: 11
             }
         }
     }
