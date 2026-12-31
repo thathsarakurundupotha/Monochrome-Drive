@@ -13,9 +13,9 @@ PanelWindow {
     }
     margins {
         top: 18
-        right: 18
+        right: 0
     }
-    implicitWidth: 350
+    implicitWidth: 400
     implicitHeight: 760
     color: "transparent"
     exclusiveZone: 0
@@ -30,20 +30,26 @@ PanelWindow {
         id: notifcationPanel
         anchors.top: parent.top
         anchors.right: parent.right
-        width: 350
+        width: 400
         spacing: 9
 
         Repeater {
             model: root.service.trackedNotifications
 
             delegate: Rectangle {
+                id: card
                 required property var modelData
-                width: 350
+                width: 380
                 height: Math.min(cardColumn.implicitHeight + 22, 180)
                 radius: 0
                 color: "#18181b"
                 border.width: 1
                 border.color: "#3f3f42"
+                x: (width + 18)
+
+                Behavior on x {
+                    NumberAnimation { duration: 300; easing.type: Easing.OutCubic }
+                }
 
                 ColumnLayout {
                     id: cardColumn
@@ -66,7 +72,7 @@ PanelWindow {
                             color: "#b2b2b2"
                             font.family: "Iosevka NFP"
                             font.pixelSize: 9
-                            TapHandler { onTapped: modelData.dismiss() }
+                            TapHandler { onTapped: { card.x = card.width + 18; dismissDelay.start() } }
                         }
                     }
 
@@ -94,10 +100,25 @@ PanelWindow {
                 }
 
                 Timer {
+                    id: expireTimer
                     interval: modelData.expireTimeout > 0 ? modelData.expireTimeout * 1000 : 6000
                     running: true
                     repeat: false
+                    onTriggered: { card.x = card.width + 18; expireDelay.start() }
+                }
+
+                Timer {
+                    id: expireDelay
+                    interval: 220
+                    repeat: false
                     onTriggered: modelData.expire()
+                }
+
+                Timer {
+                    id: dismissDelay
+                    interval: 220
+                    repeat: false
+                    onTriggered: modelData.dismiss()
                 }
 
                 Component.onCompleted: x = 0
