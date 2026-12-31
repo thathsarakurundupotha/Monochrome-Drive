@@ -23,6 +23,8 @@ Monochrome Drive currently includes configurations for:
 | **Yazi** | A minimal file manager theme with consistent colours and styling. |
 | **Hyprland** | A tiling window manager with the Monochrome Drive aesthetic + Quickshell integration. |
 | **Neovim/LazyVim** | A customised LazyVim-based editing environment featuring a custom monochrome colorscheme and consistent plugin styling. |
+| **Obsidian** | A monochromatic knowledge-management workspace designed for clean note-taking and organised thinking. |
+| **OBS Studio** | A clean, monochrome production interface for recording and streaming. |
 
 The project is continuously evolving, with more applications and configurations planned.
 
@@ -50,6 +52,8 @@ Depending on which configuration you want to use, you may need:
 - [Yazi](https://yazi-rs.github.io/)
 - [Hyprland](https://hypr.land/)
 - [Neovim/LazyVim](https://www.lazyvim.org/)
+- [Obsidian](https://obsidian.md/)
+- [OBS Studio](https://obsproject.com/)
 
 Make sure the relevant application is installed before applying its configuration.
 
@@ -72,7 +76,9 @@ Configuration files should be placed in their respective application directories
 | Kitty | `~/.config/kitty/` |
 | Yazi | `~/.config/yazi/` |
 | Hyprland | `~/.config/hypr/` |
-| Neovim/LazyVim | [monochrome.nvim](https://github.com/thathsarakurundupotha/monochrome.nvim) |
+| Neovim/LazyVim | Go to [monochrome.nvim](https://github.com/thathsarakurundupotha/monochrome.nvim) |
+| Obsidian | `~/Documents/Obsidian Vault/.obsidian/themes/` |
+| OBS Studio | `~/.config/obs-studio/themes` |
 
 Back up your existing configurations before replacing or merging files.
 
@@ -168,6 +174,44 @@ Built on LazyVim, with a modular setup designed to keep the editor clean, practi
 - LSP integration.
 - Modular plugin configuration.
 - Consistent monochromatic UI across supported plugins.
+
+### Obsidian
+
+<p align="center">
+  <img src="screenshots/obsidian.png">
+</p>
+
+A minimalist, monochromatic workspace for organising thoughts, managing knowledge, and connecting ideas.
+
+Customised with a consistent grayscale palette, the Obsidian setup brings the Monochrome aesthetic into the note-taking and knowledge-management experience without compromising readability or usability.
+
+**Highlights:**
+- Consistent monochrome visual styling.
+- Minimalist interface with reduced visual clutter.
+- Unified typography and colour treatment.
+- Clean, distraction-free writing environment.
+- A cohesive appearance across the workspace.
+
+Designed to make organising and exploring ideas feel as clean as the rest of the desktop.
+
+### OBS Studio
+
+<p align="center">
+  <img src="screenshots/obs-studio.png">
+</p>
+
+A monochromatic OBS Studio setup focused on a clean, consistent, and distraction-free production environment.
+
+The interface is styled to complement the rest of Monochrome Drive, bringing a restrained grayscale aesthetic to recording and streaming workflows.
+
+**Highlights:**
+- Monochrome interface styling.
+- Consistent grayscale colour palette.
+- Minimalist visual presentation.
+- Reduced visual distractions.
+- Cohesive appearance across the production workspace.
+
+Keeping the tools for recording and streaming aligned with the same visual philosophy.
 
 ## Development
 
