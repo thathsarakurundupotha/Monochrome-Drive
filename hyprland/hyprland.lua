@@ -532,3 +532,15 @@ hl.window_rule({
 	no_blur = true,
 	no_anim = true,
 })
+
+hl.window_rule({
+	match = {
+		class = "org.telegram.desktop",
+		title = "Media viewer",
+	},
+	float = true,
+	--center = true,
+	border_size = 0,
+	no_shadow = true,
+	no_blur = true,
+})
