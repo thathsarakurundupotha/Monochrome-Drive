@@ -360,7 +360,7 @@ PanelWindow {
     // Audio visualizer (cava)
     Item {
         anchors.left: parent.left
-        anchors.leftMargin: 125
+        anchors.leftMargin: 105
         anchors.top: parent.top
         anchors.topMargin: 12
         width: 12 * 3 + 11 * 2
@@ -417,6 +417,8 @@ PanelWindow {
             color: bar.textColor
             text: "play_circle"
             verticalAlignment: Text.AlignVCenter
+            opacity: bar.mediaPlayers.some(p => (p.status || "").toLowerCase() === "playing") ? 1.0 : 0.0
+            Behavior on opacity { NumberAnimation { duration: 800; easing.type: Easing.InOutQuad } }
             TapHandler { onTapped: mediaPopup.visible = !mediaPopup.visible }
         }
 
@@ -430,6 +432,8 @@ PanelWindow {
             font.weight: Font.Medium
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
+            opacity: bar.mediaPlayers.some(p => (p.status || "").toLowerCase() === "playing") ? 1.0 : 0.0
+            Behavior on opacity { NumberAnimation { duration: 800; easing.type: Easing.InOutQuad } }
             TapHandler { onTapped: mediaPopup.visible = !mediaPopup.visible }
         }
 
