@@ -33,7 +33,8 @@ FloatingWindow {
                 spacing: 2
                 Text { text: "BLUETOOTH"; color: "#e5e7eb"; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
                 Text { text: root.adapter ? root.adapter.name + " · " + (root.adapter.enabled ? "On" : "Off") : "No adapter detected"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 13 }
-            }
+              }
+            Item {Layout.fillWidth: true}  
             Rectangle {
                 width: 70; height: 24
                 radius: 4
