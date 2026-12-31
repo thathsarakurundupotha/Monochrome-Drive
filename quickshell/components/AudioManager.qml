@@ -212,33 +212,100 @@ FloatingWindow {
 
         Text { text: "AVAILABLE OUTPUTS"; color: "#7a7c7d"; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
 
-        ListView {
+        property var sinkNodes: {
+            var out = [];
+            if (Pipewire.nodes) {
+                for (var i = 0; i < Pipewire.nodes.length; i++) {
+                    var n = Pipewire.nodes[i];
+                    if (n.isSink && (!filterField.text || n.description.toLowerCase().includes(filterField.text.toLowerCase()))) out.push(n);
+                }
+            }
+            return out;
+        }
+
+        ComboBox {
             Layout.fillWidth: true
-            Layout.fillHeight: true
-            clip: true
-            spacing: 3
-            model: Pipewire.nodes
-            delegate: Rectangle {
-                required property var modelData
-                width: ListView.view.width
-                height: modelData.isSink && (!filterField.text || modelData.description.toLowerCase().includes(filterField.text.toLowerCase())) ? 40 : 0
-                visible: height > 0
-                radius: 6
-                color: modelData === Pipewire.defaultAudioSink ? "#3f3f42" : "transparent"
-                Text {
-                    anchors.fill: parent
-                    anchors.leftMargin: 12
-                    anchors.rightMargin: 12
-                    verticalAlignment: Text.AlignVCenter
+            model: sinkNodes
+            textRole: "description"
+            currentIndex: {
+                for (var i = 0; i < sinkNodes.length; i++) {
+                    if (sinkNodes[i] === Pipewire.defaultAudioSink) return i;
+                }
+                return -1;
+            }
+            onActivated: if (currentIndex >= 0) Pipewire.preferredDefaultAudioSink = sinkNodes[currentIndex]
+            delegate: ItemDelegate {
+                width: parent.width
+                text: modelData.description
+                font.family: "Iosevka NFP"
+                font.pixelSize: 14
+                highlighted: ComboBox.highlightedIndex === index
+                contentItem: Text {
                     text: modelData.description
-                    color: "#e5e7eb"
+                    color: highlighted ? "#18181b" : "#e5e7eb"
                     font.family: "Iosevka NFP"
                     font.pixelSize: 14
                     elide: Text.ElideRight
+                    verticalAlignment: Text.AlignVCenter
                 }
-                TapHandler {
-                    onTapped: Pipewire.preferredDefaultAudioSink = modelData
+                background: Rectangle {
+                    color: highlighted ? "#b2b2b2" : (modelData === Pipewire.defaultAudioSink ? "#3f3f42" : "transparent")
+                    radius: 4
                 }
+            }
+            popup: Popup {
+                y: parent.height + 4
+                width: parent.width
+                implicitHeight: Math.min(contentItem.implicitHeight, 240)
+                padding: 4
+                background: Rectangle {
+                    color: "#18181b"
+                    border.width: 1
+                    border.color: "#3f3f42"
+                    radius: 6
+                }
+                contentItem: ListView {
+                    clip: true
+                    implicitHeight: contentHeight
+                    model: parent.parent.model
+                    currentIndex: parent.parent.currentIndex
+                    spacing: 2
+                    delegate: parent.parent.delegate
+                }
+            }
+            indicator: Canvas {
+                x: parent.width - width - 12
+                y: (parent.height - height) / 2
+                width: 10
+                height: 6
+                contextType: "2d"
+                onPaint: {
+                    context.reset();
+                    context.moveTo(0, 0);
+                    context.lineTo(width, 0);
+                    context.lineTo(width / 2, height);
+                    context.closePath();
+                    context.fillStyle = "#b2b2b2";
+                    context.fill();
+                }
+            }
+            contentItem: Text {
+                leftPadding: 12
+                rightPadding: 30
+                topPadding: 6
+                bottomPadding: 6
+                text: (Pipewire.defaultAudioSink ? Pipewire.defaultAudioSink.description : "No output device")
+                color: "#e5e7eb"
+                font.family: "Iosevka NFP"
+                font.pixelSize: 14
+                elide: Text.ElideRight
+                verticalAlignment: Text.AlignVCenter
+            }
+            background: Rectangle {
+                color: "#18181b"
+                border.width: 1
+                border.color: "#3f3f42"
+                radius: 4
             }
         }
     }

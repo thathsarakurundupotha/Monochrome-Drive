@@ -11,8 +11,26 @@ FloatingWindow {
     height: 500
     color: "transparent"
 
+    onVisibleChanged: if (visible) { search.text = ""; selectedIndex = 0; requestActivate(); focusTimer.restart() }
+
     property string query: search.text
     property int selectedIndex: 0
+
+    Timer {
+        id: focusTimer
+        interval: 150
+        repeat: true
+        property int tries: 0
+        onTriggered: {
+            root.requestActivate()
+            search.forceActiveFocus()
+            tries++
+            if (search.activeFocus || tries >= 5) {
+                repeat = false
+                tries = 0
+            }
+        }
+    }
 
     property var allApps: {
         const entries = [...DesktopEntries.applications.values]
@@ -40,7 +58,7 @@ FloatingWindow {
         search.text = ""
         selectedIndex = 0
         requestActivate()
-        search.forceActiveFocus()
+        focusTimer.restart()
     }
 
     function close() {
@@ -92,6 +110,7 @@ FloatingWindow {
             TextField {
                 id: search
                 anchors.fill: parent
+                focus: true
                 leftPadding: 12
                 rightPadding: 12
                 placeholderText: "Search applications..."
