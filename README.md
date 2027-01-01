@@ -272,15 +272,11 @@ When contributing, try to preserve the project's central principles: simplicity,
 
 ## License
 
-Monochrome Drive is licensed under the GNU General Public License v3.0 (GPL-3.0).
+Monochrome Drive is licensed under the [MIT License](LICENSE).
 
-You are free to use, study, modify, and redistribute the contents of this repository under the terms of the license.
+You are free to use, modify, distribute, and adapt this project, subject to the conditions of the MIT License.
 
-Any distributed modified versions or derivative works must comply with the conditions of the GNU GPL v3.
-
-See the LICENSE file for the complete license text.
-
-For more information, visit the GNU GPL v3 official page.
+Third-party assets, fonts, and components may be subject to their respective licenses.
 
 ---
 
