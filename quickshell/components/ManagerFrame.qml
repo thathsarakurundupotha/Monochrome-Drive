@@ -43,12 +43,6 @@ Rectangle {
                 }
             }
             Item { Layout.fillWidth: true }
-            Text {
-                text: "ESC"
-                color: Colors.muted
-                font.family: "Iosevka NFP"
-                font.pixelSize: 12
-            }
         }
 
         Rectangle {

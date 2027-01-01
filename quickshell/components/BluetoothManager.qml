@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Bluetooth
 import qs.Colors 1.0
 
-FloatingWindow {
+AnimatedFloatingWindow {
     id: root
     visible: false
     title: "Bluetooth Manager"
@@ -32,8 +32,8 @@ FloatingWindow {
             Layout.fillWidth: true
             ColumnLayout {
                 spacing: 2
-                Text { text: "BLUETOOTH"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
-                Text { text: root.adapter ? root.adapter.name + " · " + (root.adapter.enabled ? "On" : "Off") : "No adapter detected"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 13 }
+                Text { text: "BLUETOOTH"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 17; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
+                Text { text: root.adapter ? root.adapter.name + " · " + (root.adapter.enabled ? "On" : "Off") : "No adapter detected"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 15 }
               }
             Item {Layout.fillWidth: true}  
             Rectangle {
@@ -48,7 +48,7 @@ FloatingWindow {
                     text: (root.adapter && root.adapter.enabled) ? "ON" : "OFF"
                     color: (root.adapter ? Colors.text : Colors.muted)
                     font.family: "Iosevka NFP"
-                    font.pixelSize: 12
+                    font.pixelSize: 14
                     font.weight: Font.Medium
                 }
                 TapHandler {
@@ -65,19 +65,19 @@ FloatingWindow {
             color: Colors.text
             background: Rectangle { color: Colors.bg; radius: 0; border.width: 1; border.color: search.activeFocus ? Colors.accent : Colors.surfaceAlt }
             font.family: "Iosevka NFP"
-            font.pixelSize: 15
-            Keys.onEscapePressed: root.visible = false
+            font.pixelSize: 17
+            Keys.onEscapePressed: root.close()
         }
 
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "DEVICES"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
+            Text { text: "DEVICES"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 14; font.letterSpacing: 1.2 }
             Item { Layout.fillWidth: true }
             Text {
                 text: root.adapter && root.adapter.discovering ? "SCANNING" : "SCAN"
                 color: Colors.accent
                 font.family: "Iosevka NFP"
-                font.pixelSize: 12
+                font.pixelSize: 14
             }
             Rectangle {
                 width: 70; height: 24
@@ -91,7 +91,7 @@ FloatingWindow {
                     text: (root.adapter && root.adapter.discovering) ? "ON" : "OFF"
                     color: (root.adapter && root.adapter.enabled ? Colors.text : Colors.muted)
                     font.family: "Iosevka NFP"
-                    font.pixelSize: 12
+                    font.pixelSize: 14
                     font.weight: Font.Medium
                 }
                 TapHandler {
@@ -123,17 +123,17 @@ FloatingWindow {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 2
-                        Text { text: modelData.name || modelData.deviceName; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 14; elide: Text.ElideRight }
+                        Text { text: modelData.name || modelData.deviceName; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 16; elide: Text.ElideRight }
                         Text {
                             text: modelData.connected ? "Connected" : (modelData.paired ? "Paired" : "Available")
-                            color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12
+                            color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 14
                         }
                     }
                     Text {
                         text: modelData.connected ? "DISCONNECT" : (modelData.paired ? "CONNECT" : "PAIR")
                         color: Colors.accent
                         font.family: "Iosevka NFP"
-                        font.pixelSize: 11
+                        font.pixelSize: 13
                         TapHandler {
                             onTapped: {
                                 if (modelData.connected) modelData.disconnect()
@@ -147,14 +147,14 @@ FloatingWindow {
                         visible: modelData.paired
                         color: Colors.muted
                         font.family: "Iosevka NFP"
-                        font.pixelSize: 11
+                        font.pixelSize: 13
                         TapHandler { onTapped: modelData.forget() }
                     }
                 }
             }
         }
 
-        Text { text: "Pairing support depends on the device and BlueZ."; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12 }
+        Text { text: "Pairing support depends on the device and BlueZ."; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 14 }
     }
-    Keys.onEscapePressed: root.visible = false
+    Keys.onEscapePressed: root.close()
 }

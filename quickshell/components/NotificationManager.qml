@@ -4,7 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import qs.Colors 1.0
 
-FloatingWindow {
+AnimatedFloatingWindow {
     id: root
     required property var service
     visible: false
@@ -28,25 +28,18 @@ FloatingWindow {
             Layout.fillWidth: true
             ColumnLayout {
                 spacing: 2
-                Text { text: "NOTIFICATIONS"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
-                Text { text: root.service.history.length + " stored notifications"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 13 }
+                Text { text: "NOTIFICATIONS"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 17; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
+                Text { text: root.service.history.length + " stored notifications"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 15 }
             }
             Item { Layout.fillWidth: true }
             Text {
                 text: "CLEAR ALL"
                 color: Colors.accent
                 font.family: "Iosevka NFP"
-                font.pixelSize: 12
+                font.pixelSize: 14
                 TapHandler {
                     onTapped: root.service.clearHistory()
                 }
-            }
-            Text {
-                text: "ESC"
-                color: Colors.muted
-                font.family: "Iosevka NFP"
-                font.pixelSize: 12
-                TapHandler { onTapped: root.visible = false }
             }
         }
 
@@ -72,12 +65,12 @@ FloatingWindow {
                     spacing: 4
                     RowLayout {
                         Layout.fillWidth: true
-                        Text { Layout.fillWidth: true; text: modelData.appName || "Notification"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12 }
+                        Text { Layout.fillWidth: true; text: modelData.appName || "Notification"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 14 }
                         Text {
                             text: "DISMISS"
                             color: Colors.accent
                             font.family: "Iosevka NFP"
-                            font.pixelSize: 11
+                            font.pixelSize: 13
                              TapHandler {
                                 onTapped: {
                                     root.service.removeFromHistory(modelData)
@@ -85,8 +78,8 @@ FloatingWindow {
                             }
                         }
                     }
-                    Text { Layout.fillWidth: true; text: modelData.summary; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 14; font.weight: Font.DemiBold; elide: Text.ElideRight }
-                    Text { Layout.fillWidth: true; text: modelData.body; color: Colors.accent; font.family: "Iosevka NFP"; font.pixelSize: 12; maximumLineCount: 2; elide: Text.ElideRight; textFormat: Text.PlainText }
+                    Text { Layout.fillWidth: true; text: modelData.summary; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 16; font.weight: Font.DemiBold; elide: Text.ElideRight }
+                    Text { Layout.fillWidth: true; text: modelData.body; color: Colors.accent; font.family: "Iosevka NFP"; font.pixelSize: 14; maximumLineCount: 2; elide: Text.ElideRight; textFormat: Text.PlainText }
                 }
             }
 
@@ -96,9 +89,9 @@ FloatingWindow {
                 text: "No notifications"
                 color: Colors.muted
                 font.family: "Iosevka NFP"
-                font.pixelSize: 14
+                font.pixelSize: 16
             }
         }
     }
-    Keys.onEscapePressed: root.visible = false
+    Keys.onEscapePressed: root.close()
 }

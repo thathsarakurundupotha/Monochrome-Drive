@@ -44,7 +44,8 @@ hl.monitor({
 local terminal = "kitty"
 local fileManager = "kitty yazi"
 local launcher = "qs -c ~/.config/quickshell/monochrome ipc call monochrome toggleLauncher"
-local close_launcher = "qs -c ~/.config/quickshell/monochrome ipc call monochrome closeLauncher"
+local close_panel = "qs -c ~/.config/quickshell/monochrome ipc call monochrome closePanel"
+local toggle_control_center = "qs -c ~/.config/quickshell/monochrome ipc call monochrome toggleControlCenter"
 -------------------
 ---- AUTOSTART ----
 -------------------
@@ -292,7 +293,9 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(launcher), { description = "Toggle application launcher" })
 
-hl.bind("SUPER + Q", hl.dsp.exec_cmd(close_launcher), { description = "Close application launcher" })
+hl.bind("SUPER + C", hl.dsp.exec_cmd(toggle_control_center), { description = "Toggle control center" })
+
+hl.bind("SUPER + Q", hl.dsp.exec_cmd(close_panel), { description = "Close open panel" })
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
@@ -470,7 +473,7 @@ hl.window_rule({
 	},
 	float = true,
 	--center = true,
-	size = "560 500",
+	size = "560 600",
 	border_size = 0,
 	no_shadow = true,
 	no_blur = true,
@@ -535,11 +538,25 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
+		class = "org.quickshell",
+		title = "Control Center",
+	},
+	float = true,
+	--center = true,
+	size = "470 480",
+	border_size = 0,
+	no_shadow = true,
+	no_blur = true,
+	no_anim = true,
+})
+
+hl.window_rule({
+	match = {
 		class = "org.telegram.desktop",
 		title = "Media viewer",
 	},
 	float = true,
 	center = true,
 	border_size = 0,
-	no_anim = false,
+	no_anim = true,
 })

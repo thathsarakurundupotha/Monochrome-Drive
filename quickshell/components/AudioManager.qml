@@ -5,12 +5,12 @@ import Quickshell
 import Quickshell.Services.Pipewire
 import qs.Colors 1.0
 
-FloatingWindow {
+AnimatedFloatingWindow {
     id: root
     visible: false
     title: "Audio Manager"
     width: 560
-    height: 500
+    height: 600
     color: "transparent"
 
     onClosed: {
@@ -40,11 +40,10 @@ FloatingWindow {
             Layout.fillWidth: true
             ColumnLayout {
                 spacing: 2
-                Text { text: "AUDIO"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
-                Text { text: Pipewire.ready ? "PipeWire connected" : "Connecting to PipeWire..."; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 13 }
+                Text { text: "AUDIO"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 17; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
+                Text { text: Pipewire.ready ? "PipeWire connected" : "Connecting to PipeWire..."; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 15 }
             }
             Item { Layout.fillWidth: true }
-            Text { text: "ESC"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12 }
         }
 
         TextField {
@@ -57,11 +56,11 @@ FloatingWindow {
             selectedTextColor: Colors.bg
             background: Rectangle { color: Colors.bg; radius: 0; border.width: 1; border.color: filterField.activeFocus ? Colors.accent : Colors.surfaceAlt }
             font.family: "Iosevka NFP"
-            font.pixelSize: 15
-            Keys.onEscapePressed: root.visible = false
+            font.pixelSize: 17
+            Keys.onEscapePressed: root.close()
         }
 
-        Text { text: "OUTPUT"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
+        Text { text: "OUTPUT"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 14; font.letterSpacing: 1.2 }
 
         RowLayout {
             Layout.fillWidth: true
@@ -70,14 +69,14 @@ FloatingWindow {
                 text: Pipewire.defaultAudioSink ? Pipewire.defaultAudioSink.description : "No output device"
                 color: Colors.text
                 font.family: "Iosevka NFP"
-                font.pixelSize: 15
+                font.pixelSize: 17
                 elide: Text.ElideRight
             }
             Text {
                 text: Pipewire.defaultAudioSink && Pipewire.defaultAudioSink.audio ? Math.round(Pipewire.defaultAudioSink.audio.volume * 100) + "%" : "—"
                 color: Colors.accent
                 font.family: "Iosevka NFP"
-                font.pixelSize: 14
+                font.pixelSize: 16
             }
         }
 
@@ -115,7 +114,7 @@ FloatingWindow {
 
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "Mute output"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 14 }
+            Text { text: "Mute output"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 16 }
             Rectangle {
                 width: 70; height: 24
                 radius: 4
@@ -127,7 +126,7 @@ FloatingWindow {
                     text: (Pipewire.defaultAudioSink && Pipewire.defaultAudioSink.audio && Pipewire.defaultAudioSink.audio.muted) ? "ON" : "OFF"
                     color: Colors.text
                     font.family: "Iosevka NFP"
-                    font.pixelSize: 12
+                    font.pixelSize: 14
                     font.weight: Font.Medium
                 }
                 TapHandler {
@@ -138,7 +137,7 @@ FloatingWindow {
 
         Rectangle { Layout.fillWidth: true; height: 1; color: Colors.surfaceAlt }
 
-        Text { text: "INPUT"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
+        Text { text: "INPUT"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 14; font.letterSpacing: 1.2 }
         RowLayout {
             Layout.fillWidth: true
             Text {
@@ -146,14 +145,14 @@ FloatingWindow {
                 text: Pipewire.defaultAudioSource ? Pipewire.defaultAudioSource.description : "No input device"
                 color: Colors.text
                 font.family: "Iosevka NFP"
-                font.pixelSize: 15
+                font.pixelSize: 17
                 elide: Text.ElideRight
             }
             Text {
                 text: Pipewire.defaultAudioSource && Pipewire.defaultAudioSource.audio ? Math.round(Pipewire.defaultAudioSource.audio.volume * 100) + "%" : "—"
                 color: Colors.accent
                 font.family: "Iosevka NFP"
-                font.pixelSize: 14
+                font.pixelSize: 16
             }
         }
         Slider {
@@ -188,7 +187,7 @@ FloatingWindow {
         }
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "Mute input"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 14 }
+            Text { text: "Mute input"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 16 }
             Rectangle {
                 width: 70; height: 24
                 radius: 4
@@ -200,7 +199,7 @@ FloatingWindow {
                     text: (Pipewire.defaultAudioSource && Pipewire.defaultAudioSource.audio && Pipewire.defaultAudioSource.audio.muted) ? "ON" : "OFF"
                     color: Colors.text
                     font.family: "Iosevka NFP"
-                    font.pixelSize: 12
+                    font.pixelSize: 14
                     font.weight: Font.Medium
                 }
                 TapHandler {
@@ -211,7 +210,7 @@ FloatingWindow {
 
         Rectangle { Layout.fillWidth: true; height: 1; color: Colors.surfaceAlt }
 
-        Text { text: "AVAILABLE OUTPUTS"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
+        Text { text: "AVAILABLE OUTPUTS"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 14; font.letterSpacing: 1.2 }
 
         property var sinkNodes: {
             var out = [];
@@ -234,18 +233,21 @@ FloatingWindow {
                 }
                 return -1;
             }
-            onActivated: if (currentIndex >= 0) Pipewire.preferredDefaultAudioSink = sinkNodes[currentIndex]
+            onActivated: (index) => {
+                if (index >= 0)
+                    Pipewire.preferredDefaultAudioSink = sinkNodes[index]
+            }
             delegate: ItemDelegate {
                 width: parent.width
                 text: modelData.description
                 font.family: "Iosevka NFP"
-                font.pixelSize: 14
+                font.pixelSize: 16
                 highlighted: ComboBox.highlightedIndex === index
                 contentItem: Text {
                     text: modelData.description
                     color: highlighted ? Colors.bg : Colors.text
                     font.family: "Iosevka NFP"
-                    font.pixelSize: 14
+                    font.pixelSize: 16
                     elide: Text.ElideRight
                     verticalAlignment: Text.AlignVCenter
                 }
@@ -271,7 +273,25 @@ FloatingWindow {
                     model: parent.parent.model
                     currentIndex: parent.parent.currentIndex
                     spacing: 2
-                    delegate: parent.parent.delegate
+                    delegate: ItemDelegate {
+                        width: parent.width
+                        text: modelData.description
+                        font.family: "Iosevka NFP"
+                        font.pixelSize: 16
+                        highlighted: currentIndex === index
+                        contentItem: Text {
+                            text: modelData.description
+                            color: highlighted ? Colors.bg : Colors.text
+                            font.family: "Iosevka NFP"
+                            font.pixelSize: 16
+                            elide: Text.ElideRight
+                            verticalAlignment: Text.AlignVCenter
+                        }
+                        background: Rectangle {
+                            color: highlighted ? Colors.accent : (modelData === Pipewire.defaultAudioSink ? Colors.surfaceAlt : "transparent")
+                            radius: 4
+                        }
+                    }
                 }
             }
             indicator: Canvas {
@@ -298,7 +318,7 @@ FloatingWindow {
                 text: (Pipewire.defaultAudioSink ? Pipewire.defaultAudioSink.description : "No output device")
                 color: Colors.text
                 font.family: "Iosevka NFP"
-                font.pixelSize: 14
+                font.pixelSize: 16
                 elide: Text.ElideRight
                 verticalAlignment: Text.AlignVCenter
             }
@@ -310,5 +330,5 @@ FloatingWindow {
             }
         }
     }
-    Keys.onEscapePressed: root.visible = false
+    Keys.onEscapePressed: root.close()
 }

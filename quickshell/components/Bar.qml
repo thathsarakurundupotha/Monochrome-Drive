@@ -16,6 +16,8 @@ PanelWindow {
     property var bluetoothManagerWindow
     property var networkManagerWindow
     property var notificationManagerWindow
+    property var controlCenterWindow
+    property var launcherWindow
     property var notificationService
 
     anchors {
@@ -206,22 +208,32 @@ property var visBars: []
         onTriggered: bar.clockText = Qt.formatDateTime(new Date(), "ddd, dd MMM HH:mm")
     }
 
+    function closeOthers(except) {
+        const windows = [audioManagerWindow, bluetoothManagerWindow, networkManagerWindow, notificationManagerWindow, controlCenterWindow, launcherWindow]
+        for (let i = 0; i < windows.length; ++i) {
+            const other = windows[i]
+            if (!other || other === except || !other.visible)
+                continue
+            if (typeof other.close === "function")
+                other.close()
+            else
+                other.visible = false
+        }
+    }
+
     function toggleManager(window) {
         if (!window)
             return
-        if (window.visible) {
-            window.visible = false
+        if (window.visible && !window._isClosing) {
+            window.close()
             return
         }
-        // Close any other open manager windows.
-        const others = [audioManagerWindow, bluetoothManagerWindow, networkManagerWindow, notificationManagerWindow]
-        for (let i = 0; i < others.length; ++i) {
-            const other = others[i]
-            if (other && other !== window && other.visible)
-                other.visible = false
+        if (window._isClosing) {
+            window.open()
+            return
         }
-        window.visible = true
-        window.requestActivate()
+        closeOthers(window)
+        window.open()
     }
 
     function capLabel(s) {
@@ -555,6 +567,18 @@ property var visBars: []
             TapHandler { onTapped: bar.toggleManager(bar.notificationManagerWindow) }
         }
 
+        Rectangle { width: 1; height: 17; color: bar.muted; opacity: 0.7 }
+
+        Text {
+            font.family: "Material Symbols Rounded"
+            font.pixelSize: 14
+            font.weight: Font.Medium
+            color: bar.textColor
+            text: "apps"
+            verticalAlignment: Text.AlignVCenter
+            TapHandler { onTapped: bar.toggleManager(bar.controlCenterWindow) }
+        }
+
     }
     PopupWindow {
         id: kotofetchPopup
@@ -658,7 +682,6 @@ property var visBars: []
                         Text { text: bar.mediaPlayers.length + " active"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 13 }
                     }
                     Item { Layout.fillWidth: true }
-                    Text { text: "ESC"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: mediaPopup.visible = false } }
                 }
 
                 ListView {

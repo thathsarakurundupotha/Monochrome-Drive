@@ -4,7 +4,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import qs.Colors 1.0
 
-FloatingWindow {
+AnimatedFloatingWindow {
     id: root
     title: "Application Launcher"
     visible: false
@@ -55,15 +55,14 @@ FloatingWindow {
     }
 
     function open() {
-        visible = true
         search.text = ""
         selectedIndex = 0
-        requestActivate()
+        root._show()
         focusTimer.restart()
     }
 
     function close() {
-        visible = false
+        root._hide()
     }
 
     function launchSelected() {
@@ -214,7 +213,7 @@ FloatingWindow {
             }
             Item { Layout.fillWidth: true }
             Text {
-                text: "↑ ↓ Navigate    Enter Launch    Esc Close"
+                text: "↑ ↓ Navigate    Enter Launch"
                 color: Colors.muted
                 font.family: "Iosevka NFP"
                 font.pixelSize: 11

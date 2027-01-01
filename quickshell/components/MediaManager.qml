@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Colors 1.0
 
-FloatingWindow {
+AnimatedFloatingWindow {
     id: root
     visible: false
     title: "Media Player"
@@ -76,11 +76,10 @@ FloatingWindow {
             Layout.fillWidth: true
             ColumnLayout {
                 spacing: 2
-                Text { text: "MEDIA"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
-                Text { text: root.statusText === "Playing" ? "Now playing" : "Paused"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 13 }
+                Text { text: "MEDIA"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 17; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
+                Text { text: root.statusText === "Playing" ? "Now playing" : "Paused"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 15 }
             }
             Item { Layout.fillWidth: true }
-            Text { text: "ESC"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12 }
         }
 
         Image {
@@ -129,12 +128,12 @@ FloatingWindow {
                 text: root.statusText === "Playing" ? "Playing" : "Paused"
                 color: Colors.text
                 font.family: "Iosevka NFP"
-                font.pixelSize: 15
+                font.pixelSize: 17
             }
 
             Item { Layout.fillWidth: true }
         }
     }
 
-    Keys.onEscapePressed: root.visible = false
+    Keys.onEscapePressed: root.close()
 }

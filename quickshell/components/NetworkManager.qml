@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Networking
 import qs.Colors 1.0
 
-FloatingWindow {
+AnimatedFloatingWindow {
     id: root
     visible: false
     title: "Network Manager"
@@ -86,7 +86,7 @@ FloatingWindow {
             Layout.fillWidth: true
             ColumnLayout {
                 spacing: 2
-                Text { text: "NETWORK"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 15; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
+                Text { text: "NETWORK"; color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 17; font.weight: Font.DemiBold; font.letterSpacing: 1.5 }
                 Text {
                     text: {
                         for (let i = 0; i < Networking.devices.length; ++i) {
@@ -95,11 +95,11 @@ FloatingWindow {
                         }
                         return "Not connected"
                     }
-                    color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 13
+                    color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 15
                 }
             }
             Item { Layout.fillWidth: true }
-            Text { text: "WI-FI"; color: Colors.accent; font.family: "Iosevka NFP"; font.pixelSize: 12 }
+            Text { text: "WI-FI"; color: Colors.accent; font.family: "Iosevka NFP"; font.pixelSize: 14 }
             Rectangle {
                 width: 70; height: 24
                 radius: 4
@@ -111,7 +111,7 @@ FloatingWindow {
                     text: Networking.wifiEnabled ? "ON" : "OFF"
                     color: Colors.text
                     font.family: "Iosevka NFP"
-                    font.pixelSize: 12
+                    font.pixelSize: 14
                     font.weight: Font.Medium
                 }
                 TapHandler {
@@ -123,13 +123,13 @@ FloatingWindow {
         // Ethernet / wired connection
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "ETHERNET"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
+            Text { text: "ETHERNET"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 14; font.letterSpacing: 1.2 }
             Item { Layout.fillWidth: true }
             Text {
                 text: root.ethernetConnected ? "CONNECTED" : "DISCONNECTED"
                 color: root.ethernetConnected ? Colors.accent : Colors.muted
                 font.family: "Iosevka NFP"
-                font.pixelSize: 12
+                font.pixelSize: 14
                 TapHandler {
                     onTapped: {
                         for (const d of root.ethernetDevices)
@@ -163,14 +163,14 @@ FloatingWindow {
                         text: modelData.name
                         color: Colors.text
                         font.family: "Iosevka NFP"
-                        font.pixelSize: 14
+                        font.pixelSize: 16
                         elide: Text.ElideRight
                     }
                     Text {
                         text: modelData.connected ? "CONNECTED" : "CONNECT"
                         color: Colors.accent
                         font.family: "Iosevka NFP"
-                        font.pixelSize: 11
+                        font.pixelSize: 13
                         TapHandler {
                             onTapped: {
                                 if (modelData.connected)
@@ -192,19 +192,19 @@ FloatingWindow {
             color: Colors.text
             background: Rectangle { color: Colors.bg; radius: 0; border.width: 1; border.color: search.activeFocus ? Colors.accent : Colors.surfaceAlt }
             font.family: "Iosevka NFP"
-            font.pixelSize: 15
-            Keys.onEscapePressed: root.visible = false
+            font.pixelSize: 17
+            Keys.onEscapePressed: root.close()
         }
 
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "AVAILABLE NETWORKS"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12; font.letterSpacing: 1.2 }
+            Text { text: "AVAILABLE NETWORKS"; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 14; font.letterSpacing: 1.2 }
             Item { Layout.fillWidth: true }
             Text {
                 text: "REFRESH"
                 color: Colors.accent
                 font.family: "Iosevka NFP"
-                font.pixelSize: 12
+                font.pixelSize: 14
                 TapHandler {
                     onTapped: {
                         for (const device of root.wifiDevices)
@@ -238,20 +238,20 @@ FloatingWindow {
                         text: modelData.name
                         color: Colors.text
                         font.family: "Iosevka NFP"
-                        font.pixelSize: 14
+                        font.pixelSize: 16
                         elide: Text.ElideRight
                     }
                     Text {
                         text: Math.round((modelData.signalStrength || 0) * 100) + "%"
                         color: Colors.muted
                         font.family: "Iosevka NFP"
-                        font.pixelSize: 12
+                        font.pixelSize: 14
                     }
                     Text {
                         text: modelData.connected ? "CONNECTED" : (modelData.known ? "CONNECT" : "SELECT")
                         color: Colors.accent
                         font.family: "Iosevka NFP"
-                        font.pixelSize: 11
+                        font.pixelSize: 13
                         TapHandler {
                             onTapped: {
                                 if (modelData.connected) {
@@ -280,7 +280,7 @@ FloatingWindow {
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 10
-                Text { text: "Password for " + (root.pendingNetwork ? root.pendingNetwork.name : ""); color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 13 }
+                Text { text: "Password for " + (root.pendingNetwork ? root.pendingNetwork.name : ""); color: Colors.text; font.family: "Iosevka NFP"; font.pixelSize: 15 }
                 RowLayout {
                     Layout.fillWidth: true
                     TextField {
@@ -295,7 +295,7 @@ FloatingWindow {
                     Text {
                         text: "CONNECT"
                         color: Colors.accent
-                        font.pixelSize: 12
+                        font.pixelSize: 14
                         TapHandler {
                             onTapped: {
                                 if (root.pendingNetwork && root.password.length > 0)
@@ -308,14 +308,14 @@ FloatingWindow {
                     Text {
                         text: "CANCEL"
                         color: Colors.muted
-                        font.pixelSize: 12
+                        font.pixelSize: 14
                         TapHandler { onTapped: root.pendingNetwork = null }
                     }
                 }
             }
         }
 
-        Text { text: "Ethernet connections can be connected/disconnected above."; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 12 }
+        Text { text: "Ethernet connections can be connected/disconnected above."; color: Colors.muted; font.family: "Iosevka NFP"; font.pixelSize: 14 }
     }
-    Keys.onEscapePressed: root.visible = false
+    Keys.onEscapePressed: root.close()
 }
