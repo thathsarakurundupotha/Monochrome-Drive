@@ -67,7 +67,7 @@ end)
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 
-hl.env("XCURSOR_SIZE", "22")
+hl.env("XCURSOR_SIZE", "20")
 hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("HYPRCURSOR_SIZE", "24")
 
