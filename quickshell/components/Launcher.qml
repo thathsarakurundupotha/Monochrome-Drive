@@ -12,7 +12,7 @@ FloatingWindow {
     height: 500
     color: "transparent"
 
-    onVisibleChanged: if (visible) { search.text = ""; selectedIndex = 0; requestActivate(); focusTimer.restart() }
+    onVisibleChanged: if (visible) { search.text = ""; selectedIndex = 0; root.requestActivate(); focusTimer.restart() }
 
     property string query: search.text
     property int selectedIndex: 0
@@ -23,7 +23,7 @@ FloatingWindow {
         repeat: true
         property int tries: 0
         onTriggered: {
-            root.requestActivate()
+        root.requestActivate()
             search.forceActiveFocus()
             tries++
             if (search.activeFocus || tries >= 5) {
