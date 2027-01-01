@@ -71,9 +71,9 @@ AnimatedFloatingWindow {
 
     function runPower(action) {
         let cmd = null
-        if (action === "shutdown") cmd = ["loginctl", "poweroff"]
-        else if (action === "suspend") cmd = ["loginctl", "suspend"]
-        else if (action === "hibernate") cmd = ["loginctl", "hibernate"]
+        if (action === "shutdown") cmd = ["poweroff"]
+        else if (action === "suspend") cmd = ["systemctl", "suspend"]
+        else if (action === "hibernate") cmd = ["systemctl", "hibernate"]
         else if (action === "lock") cmd = ["hyprlock"]
         if (!cmd)
             return
