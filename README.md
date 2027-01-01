@@ -62,7 +62,7 @@ Make sure the relevant application is installed before applying its configuratio
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/thathsarakurundupotha/Monochrome-Drive
 cd Monochrome-Drive
 ```
 
