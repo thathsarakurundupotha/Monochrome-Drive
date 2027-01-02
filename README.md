@@ -284,6 +284,6 @@ Third-party assets, fonts, and components may be subject to their respective lic
 
 **MONOCHROME DRIVE**
 
-*If it can be customised, it can be monochromed.*
+*Monochrome in anything.*
 
 </p>
